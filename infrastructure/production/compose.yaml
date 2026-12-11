@@ -1,0 +1,375 @@
+name: developer-cloud-prod
+
+# Single-node Ubuntu 24.04 LTS production deployment foundation.
+# Local dev compose (infrastructure/compose/compose.yaml) is untouched.
+# Single-node deployment does NOT provide multi-node high availability.
+
+networks:
+  edge_public:
+    driver: bridge
+  control_plane:
+    driver: bridge
+    internal: true
+  data_services:
+    driver: bridge
+    internal: true
+  customer_db_internal:
+    driver: bridge
+    internal: true
+  runtime_mgmt:
+    driver: bridge
+    internal: true
+  build_isolated:
+    driver: bridge
+    internal: true
+  observability_internal:
+    driver: bridge
+    internal: true
+
+volumes:
+  pg_platform_data:
+  pg_customer_data:
+  valkey_data:
+  seaweedfs_data:
+  keycloak_pg_data:
+  static_sites_data:
+  registry_data:
+  traefik_acme:
+  prometheus_data:
+
+services:
+  postgres:
+    image: postgres:16.8-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-developer_cloud}
+      POSTGRES_USER: ${POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes:
+      - pg_platform_data:/var/lib/postgresql/data
+    networks:
+      - data_services
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:?required} -d ${POSTGRES_DB:-developer_cloud}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 1024m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  customer-postgres:
+    image: postgres:16.8-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${CUSTOMER_POSTGRES_BOOTSTRAP_USER:?required}
+      POSTGRES_PASSWORD: ${CUSTOMER_POSTGRES_BOOTSTRAP_PASSWORD:?required}
+    volumes:
+      - pg_customer_data:/var/lib/postgresql/data
+    networks:
+      - customer_db_internal
+      - data_services
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CUSTOMER_POSTGRES_BOOTSTRAP_USER:?required} -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 1536m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  valkey:
+    image: valkey:8.0-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${VALKEY_PASSWORD:?required}", "--appendonly", "yes"]
+    volumes:
+      - valkey_data:/data
+    networks:
+      - data_services
+    healthcheck:
+      test: ["CMD", "valkey-cli", "-a", "${VALKEY_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  keycloak-postgres:
+    image: postgres:16.8-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: ${KEYCLOAK_DB_USER:?required}
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?required}
+    volumes:
+      - keycloak_pg_data:/var/lib/postgresql/data
+    networks:
+      - data_services
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${KEYCLOAK_DB_USER:?required} -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+    cpus: 0.5
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    restart: unless-stopped
+    command: ["start", "--proxy-headers=xforwarded", "--http-enabled=true", "--hostname=${KEYCLOAK_PUBLIC_HOSTNAME:?required}"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-postgres:5432/keycloak
+      KC_DB_USERNAME: ${KEYCLOAK_DB_USER:?required}
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?required}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:?required}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?required}
+    networks:
+      - edge_public
+      - data_services
+    depends_on:
+      keycloak-postgres:
+        condition: service_healthy
+    mem_limit: 1024m
+    cpus: 1.0
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:3.85
+    restart: unless-stopped
+    command: ["server", "-dir=/data", "-s3", "-s3.port=8333", "-volume.max=64"]
+    volumes:
+      - seaweedfs_data:/data
+    networks:
+      - data_services
+    mem_limit: 512m
+    cpus: 0.5
+
+  registry:
+    image: registry:2.8.3
+    restart: unless-stopped
+    environment:
+      REGISTRY_STORAGE_DELETE_ENABLED: "true"
+    volumes:
+      - registry_data:/var/lib/registry
+    networks:
+      - runtime_mgmt
+      - build_isolated
+    mem_limit: 256m
+    cpus: 0.25
+
+  migrate:
+    profiles: ["migrate"]
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: migrate
+    environment:
+      PRISMA_MIGRATION_DATABASE_URL: ${PRISMA_MIGRATION_DATABASE_URL:?required}
+    networks:
+      - data_services
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  runtime-agent:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: runtime-agent
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      REQUIRE_GVISOR: ${REQUIRE_GVISOR:-true}
+      CONTAINER_RUNTIME: ${CONTAINER_RUNTIME:-runsc}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - runtime_mgmt
+    mem_limit: 256m
+    cpus: 0.25
+
+  build-agent:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: build-agent
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      UNTRUSTED_BUILDS_ENABLED: "false"
+    networks:
+      - build_isolated
+    mem_limit: 512m
+    cpus: 0.5
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: api
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      NODE_ENV: production
+      PLATFORM_RELEASE_MODE: production
+      API_HOST: 0.0.0.0
+      API_PORT: 4000
+      BUILD_AGENT_URL: http://build-agent:4020
+      RUNTIME_AGENT_URL: http://runtime-agent:4010
+    volumes:
+      - static_sites_data:/app/.data/static-hosting
+    networks:
+      - edge_public
+      - control_plane
+      - data_services
+      - runtime_mgmt
+      - build_isolated
+      - observability_internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+      runtime-agent:
+        condition: service_started
+      build-agent:
+        condition: service_started
+    mem_limit: 1024m
+    cpus: 1.0
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: worker
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      NODE_ENV: production
+      PLATFORM_RELEASE_MODE: production
+      RUNTIME_AGENT_URL: http://runtime-agent:4010
+      BUILD_AGENT_URL: http://build-agent:4020
+    networks:
+      - data_services
+      - runtime_mgmt
+      - build_isolated
+      - observability_internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    mem_limit: 512m
+    cpus: 0.5
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.web
+      target: web
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      NODE_ENV: production
+      INTERNAL_API_BASE_URL: http://api:4000
+    networks:
+      - edge_public
+      - control_plane
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 768m
+    cpus: 0.75
+
+  caddy:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    volumes:
+      - ./config/caddy.prod.Caddyfile:/etc/caddy/Caddyfile:ro
+      - static_sites_data:/srv/static-hosting:ro
+    networks:
+      - edge_public
+    mem_limit: 256m
+    cpus: 0.25
+
+  traefik:
+    image: traefik:v3.3
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./config/traefik.prod.yml:/etc/traefik/traefik.yml:ro
+      - traefik_acme:/letsencrypt
+    networks:
+      - edge_public
+      - runtime_mgmt
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.25

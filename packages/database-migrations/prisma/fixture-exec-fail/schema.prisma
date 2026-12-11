@@ -1,0 +1,19 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../../../database/src/generated/prisma-fixture-exec-fail"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model PrismaIntegrationFixture {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique
+  label     String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("prisma_integration_fixture")
+}

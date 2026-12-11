@@ -1,0 +1,384 @@
+:root {
+  --dc-primary: #2563EB;
+  --dc-bg: #020617;
+  --dc-card: #0F172A;
+  --dc-text: #F8FAFC;
+  --dc-muted: #94A3B8;
+  --dc-border: rgba(148, 163, 184, 0.22);
+  --dc-radius: 8px;
+}
+
+.dc-mode-light {
+  --dc-muted: #475569;
+  --dc-border: rgba(15, 23, 42, 0.14);
+}
+
+@media (prefers-color-scheme: light) {
+  .dc-mode-system {
+    --dc-muted: #475569;
+    --dc-border: rgba(15, 23, 42, 0.14);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body.dc-body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--dc-bg);
+  color: var(--dc-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dc-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dc-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.dc-layout-split .dc-main {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .dc-layout-split .dc-main {
+    grid-template-columns: 1fr 440px;
+    padding: 40px 24px;
+  }
+}
+
+.dc-split-aside {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .dc-layout-split .dc-split-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--dc-border);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--dc-primary) 16%, transparent), transparent);
+  }
+}
+
+.dc-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  background-color: var(--dc-card);
+  color: var(--dc-text);
+  border: 1px solid var(--dc-border);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.dc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dc-brand-logo {
+  height: 36px;
+  width: 36px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.dc-brand-badge {
+  height: 36px;
+  width: 36px;
+  border-radius: 8px;
+  background-color: var(--dc-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.dc-brand-name {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.dc-title {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dc-text);
+}
+
+.dc-subtitle {
+  margin: 0 0 20px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--dc-muted);
+}
+
+.dc-alert {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  border: 1px solid var(--dc-border);
+}
+
+.dc-alert-error {
+  border-color: rgba(239, 68, 68, 0.45);
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+.dc-alert-success {
+  border-color: rgba(34, 197, 94, 0.45);
+  background-color: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.dc-alert-warning {
+  border-color: rgba(245, 158, 11, 0.45);
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.dc-alert-info {
+  border-color: rgba(59, 130, 246, 0.45);
+  background-color: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+}
+
+/* Override Keycloak / PatternFly form controls inside .dc-card */
+.dc-card label,
+.dc-card .pf-v5-c-form__label-text {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dc-text);
+  margin-bottom: 6px;
+}
+
+.dc-card input[type="text"],
+.dc-card input[type="password"],
+.dc-card input[type="email"],
+.dc-card input[type="tel"],
+.dc-card select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background-color: var(--dc-bg);
+  color: var(--dc-text);
+  margin-bottom: 14px;
+}
+
+.dc-card input:focus,
+.dc-card select:focus {
+  outline: 2px solid var(--dc-primary);
+  outline-offset: 1px;
+}
+
+.dc-card input[type="submit"],
+.dc-card button[type="submit"],
+.dc-card .pf-v5-c-button.pf-m-primary {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--dc-radius);
+  background-color: var(--dc-primary);
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.dc-card input[type="submit"]:hover,
+.dc-card button[type="submit"]:hover {
+  opacity: 0.92;
+}
+
+.dc-card a {
+  color: var(--dc-primary);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.dc-card a:hover {
+  text-decoration: underline;
+}
+
+.dc-card .pf-v5-c-form__helper-text,
+.dc-card .kc-feedback-text {
+  font-size: 12px;
+  color: var(--dc-muted);
+}
+
+.dc-footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--dc-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.dc-footer a {
+  color: var(--dc-muted);
+  text-decoration: underline;
+}
+
+/* Validation, Password UX, and Accessibility Enhancements */
+.dc-card [hidden] {
+  display: none !important;
+}
+
+.dc-card .dc-input-invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35);
+}
+
+.dc-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: -8px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #f87171;
+}
+
+.dc-mode-light .dc-field-error,
+.dc-mode-light .dc-alert-error {
+  color: #b91c1c;
+}
+
+.dc-caps-warning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -6px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+  font-size: 12px;
+}
+
+.dc-mode-light .dc-caps-warning {
+  color: #b45309;
+}
+
+.dc-strength {
+  margin-top: -4px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.dc-strength-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: var(--dc-muted);
+}
+
+.dc-strength-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--dc-border);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.dc-strength-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.dc-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--dc-muted);
+}
+
+.dc-check-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dc-check-item.is-met {
+  color: #4ade80;
+}
+
+.dc-mode-light .dc-check-item.is-met {
+  color: #15803d;
+}
+
+.dc-strength-note {
+  margin: 6px 0 0 0;
+  font-size: 11px;
+  color: var(--dc-muted);
+}
+
+.dc-info-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background: rgba(148, 163, 184, 0.05);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dc-muted);
+}
+
+.dc-btn-loading {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+}
+
+/* Hide keycloak.v2 duplicate helper text when custom checklist is active */
+.dc-card [aria-hidden="true"].pf-v5-c-input-group__text {
+  display: inline-flex;
+}

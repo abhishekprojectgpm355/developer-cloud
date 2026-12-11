@@ -1,0 +1,39 @@
+http:
+  middlewares:
+    security-headers:
+      headers:
+        stsSeconds: 31536000
+        stsIncludeSubdomains: true
+        contentTypeNosniff: true
+        frameDeny: true
+        referrerPolicy: "strict-origin-when-cross-origin"
+    api-body-limit:
+      buffering:
+        maxRequestBodyBytes: 52428800
+
+  routers:
+    console-web:
+      rule: "Host(`{{ env \"CONSOLE_DOMAIN\" }}`)"
+      entryPoints: ["websecure"]
+      middlewares: ["security-headers"]
+      service: console-web-svc
+      tls:
+        certResolver: letsencrypt
+
+    platform-api:
+      rule: "Host(`{{ env \"API_DOMAIN\" }}`)"
+      entryPoints: ["websecure"]
+      middlewares: ["security-headers", "api-body-limit"]
+      service: platform-api-svc
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    console-web-svc:
+      loadBalancer:
+        servers:
+          - url: "http://web:3000"
+    platform-api-svc:
+      loadBalancer:
+        servers:
+          - url: "http://api:4000"

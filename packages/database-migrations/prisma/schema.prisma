@@ -1,0 +1,3038 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../../database/src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  memberships   WorkspaceMember[]
+  sentInvites   WorkspaceInvitation[] @relation("InviterUser")
+  auditEvents   AuditEvent[]          @relation("AuditActor")
+  platformAdminMember PlatformAdminMember?
+  accountControl      UserAccountControl?
+  platformAdminAudits PlatformAdminAuditEvent[] @relation("PlatformAdminAuditActor")
+  developerApiKeys    DeveloperApiKey[]         @relation("ApiKeyCreator")
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  DEVELOPER
+  VIEWER
+}
+
+enum WorkspaceStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum LifecycleStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum PlanStatus {
+  DRAFT
+  ACTIVE
+  RETIRED
+}
+
+enum SubscriptionStatus {
+  FREE
+  PENDING_ACTIVATION
+  PENDING_CHANGE
+  ACTIVE
+  PAST_DUE
+  CANCEL_AT_PERIOD_END
+  EXPIRED
+  CANCELED
+  SUSPENDED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  OPEN
+  PAID
+  VOID
+  UNCOLLECTIBLE
+}
+
+enum LedgerEntryType {
+  CHARGE
+  PAYMENT
+  CREDIT_ADJUSTMENT
+  DEBIT_ADJUSTMENT
+  REFUND
+  VOID_REVERSAL
+}
+
+enum StatementStatus {
+  DRAFT
+  FINALIZED
+  VOID
+}
+
+model Workspace {
+  id           String            @id @default(cuid())
+  name         String
+  slug         String            @unique
+  status       WorkspaceStatus   @default(ACTIVE)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  members      WorkspaceMember[]
+  projects     Project[]
+  environments Environment[]
+  invitations  WorkspaceInvitation[]
+  auditEvents  AuditEvent[]
+  resources    Resource[]
+  operations   ResourceOperation[]
+  entitlement  WorkspaceEntitlement?
+  quotas       WorkspaceQuota[]
+  allocations  ResourceAllocation[]
+  usageEvents  UsageEvent[]
+  outboxEvents OutboxEvent[]
+  idempotencyRecords IdempotencyRecord[]
+  storageBuckets StorageBucket[]
+  storageObjects StorageObject[]
+  storageUploadReservations StorageUploadReservation[]
+  databaseInstances DatabaseInstance[]
+  databaseCredentialDeliveries DatabaseCredentialDelivery[]
+  databaseBackups DatabaseBackup[]
+  authInstances AuthInstance[]
+  authClients AuthClient[]
+  authCredentialDeliveries AuthCredentialDelivery[]
+  staticSites StaticSite[]
+  siteDomains SiteDomain[]
+  siteDeployments SiteDeployment[]
+  deploymentArtifacts DeploymentArtifact[]
+  deploymentUploadReservations DeploymentUploadReservation[]
+  containerApplications ContainerApplication[]
+  containerDeployments ContainerDeployment[]
+  containerEnvVars ContainerEnvironmentVariable[]
+  containerRuntimeObservations ContainerRuntimeObservation[]
+  containerDomains ContainerDomain[]
+  containerVolumes ContainerVolume[]
+  containerWebhookDeliveries ContainerWebhookDelivery[]
+  containerRecoveryEvents    ContainerRecoveryEvent[]
+  containerServiceBindings   ContainerServiceBinding[]
+  adminControl     WorkspaceAdminControl?
+  planAssignment   WorkspacePlanAssignment?
+  planHistory      WorkspacePlanHistory[]
+  entitlementOverrides WorkspaceEntitlementOverride[]
+  developerApiKeys DeveloperApiKey[]
+  usageAggregates  UsageAggregate[]
+  budgetConfig     WorkspaceBudgetConfig?
+  usageAlerts      WorkspaceUsageAlert[]
+  billingStatements BillingStatement[]
+  billingAdjustments BillingAdjustment[]
+  billingProfile    BillingProfile?
+  invoices          Invoice[]
+  billingLedgerEntries BillingLedgerEntry[]
+  paymentSessions   PaymentSession[]
+  supportTickets    SupportTicket[]
+  storageMultipartUploads StorageMultipartUpload[]
+  containerImageRepos ContainerImageRepo[]
+  containerImageArtifacts ContainerImageArtifact[]
+  containerBuilds ContainerBuild[]
+  cacheInstances   CacheInstance[]
+  cacheEntries     CacheEntry[]
+  messageQueues    MessageQueue[]
+  queueJobs        QueueJob[]
+  scheduledJobs    ScheduledJob[]
+  scheduledJobRuns ScheduledJobRun[]
+  secrets          Secret[]
+  secretVersions   SecretVersion[]
+  secretBindings   SecretBinding[]
+  secretAccessLogs SecretAccessLog[]
+  repositories     Repository[]
+  applicationRepositoryBindings ApplicationRepositoryBinding[]
+  pipelineDefinitions PipelineDefinition[]
+  pipelineRuns     PipelineRun[]
+  pipelineStages   PipelineStage[]
+  pipelineArtifacts PipelineArtifact[]
+  deploymentApprovals DeploymentApproval[]
+  resourceMetricSamples ResourceMetricSample[]
+  resourceHealthSamples ResourceHealthSample[]
+  operationalLogEntries OperationalLogEntry[]
+  alertRules       AlertRule[]
+  alertIncidents   AlertIncident[]
+  alertDeliveries  AlertDelivery[]
+  telemetryConfig  TelemetryWorkspaceConfig?
+
+  @@map("workspace")
+}
+
+model WorkspaceMember {
+  id          String        @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+  @@map("workspace_member")
+}
+
+model Project {
+  id           String          @id @default(cuid())
+  workspaceId  String
+  name         String
+  slug         String
+  description  String?
+  status       LifecycleStatus @default(ACTIVE)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  workspace    Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  environments Environment[]
+  developerApiKeys DeveloperApiKey[]
+
+  @@unique([workspaceId, slug])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, status])
+  @@map("project")
+}
+
+model Environment {
+  id          String          @id @default(cuid())
+  workspaceId String
+  projectId   String
+  name        String
+  slug        String
+  description String?
+  status      LifecycleStatus @default(ACTIVE)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  workspace   Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project     Project         @relation(fields: [workspaceId, projectId], references: [workspaceId, id], onDelete: Cascade)
+  resources   Resource[]
+  developerApiKeys DeveloperApiKey[]
+  secrets     Secret[]
+  pipelineDefinitions PipelineDefinition[]
+  pipelineRuns PipelineRun[]
+  deploymentApprovals DeploymentApproval[]
+
+  @@unique([projectId, slug])
+  @@unique([workspaceId, projectId, id])
+  @@index([workspaceId, projectId, status])
+  @@map("environment")
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  REVOKED
+  EXPIRED
+}
+
+model WorkspaceInvitation {
+  id             String           @id @default(cuid())
+  workspaceId    String
+  recipientEmail String
+  role           WorkspaceRole
+  inviterUserId  String
+  tokenHash      String           @unique
+  status         InvitationStatus @default(PENDING)
+  expiresAt      DateTime
+  createdAt      DateTime         @default(now())
+  acceptedAt     DateTime?
+  updatedAt      DateTime         @updatedAt
+  workspace      Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  inviter        User             @relation("InviterUser", fields: [inviterUserId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+  @@index([recipientEmail])
+  @@map("workspace_invitation")
+}
+
+model AuditEvent {
+  id          String    @id @default(cuid())
+  workspaceId String
+  actorUserId String
+  action      String
+  targetType  String
+  targetId    String
+  metadata    Json?
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  actor       User      @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@map("audit_event")
+}
+
+enum ResourceType {
+  OBJECT_STORAGE
+  POSTGRESQL
+  APP_AUTH
+  STATIC_SITE
+  CONTAINER_APP
+  CACHE_INSTANCE
+  MESSAGE_QUEUE
+  SCHEDULED_JOB
+}
+
+enum ResourceStatus {
+  PROVISIONING
+  READY
+  FAILED
+  DELETING
+  DELETED
+  DELETION_FAILED
+}
+
+enum OperationType {
+  PROVISION
+  DEPROVISION
+  RETRY_PROVISION
+  RETRY_DEPROVISION
+  RECONCILE
+  ROTATE_CREDENTIALS
+  BACKUP_CREATE
+  RESTORE_DATABASE
+}
+
+enum OperationStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum OutboxStatus {
+  PENDING
+  DISPATCHED
+  FAILED
+}
+
+enum QuotaTier {
+  FREE
+}
+
+model Resource {
+  id              String              @id @default(cuid())
+  workspaceId     String
+  projectId       String
+  environmentId   String
+  name            String
+  slug            String
+  type            ResourceType
+  provider        String              @default("MOCK")
+  isSimulation    Boolean             @default(true)
+  status          ResourceStatus      @default(PROVISIONING)
+  spec            Json
+  metadata        Json?
+  providerRef     String?
+  errorCode       String?
+  errorMessage    String?
+  createdByUserId String?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  deletedAt       DateTime?
+  workspace       Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  environment     Environment         @relation(fields: [workspaceId, projectId, environmentId], references: [workspaceId, projectId, id], onDelete: Restrict)
+  operations      ResourceOperation[]
+  allocation      ResourceAllocation?
+  storageBucket   StorageBucket?
+  databaseInstance DatabaseInstance?
+  authInstance    AuthInstance?
+  staticSite      StaticSite?
+  containerApplication ContainerApplication?
+  cacheInstance   CacheInstance?
+  messageQueue    MessageQueue?
+  scheduledJob    ScheduledJob?
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, status])
+  @@index([workspaceId, projectId, environmentId, status])
+  @@map("resource")
+}
+
+model ResourceOperation {
+  id                String          @id @default(cuid())
+  workspaceId       String
+  resourceId        String
+  type              OperationType
+  status            OperationStatus @default(PENDING)
+  attemptCount      Int             @default(0)
+  maxAttempts       Int             @default(3)
+  idempotencyKey    String?
+  payload           Json?
+  result            Json?
+  errorCode         String?
+  errorMessage      String?
+  requestedByUserId String?
+  startedAt         DateTime?
+  finishedAt        DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  workspace         Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource          Resource        @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, resourceId, createdAt])
+  @@index([status, updatedAt])
+  @@map("resource_operation")
+}
+
+model WorkspaceEntitlement {
+  id                String    @id @default(cuid())
+  workspaceId       String    @unique
+  tier              QuotaTier @default(FREE)
+  simulationOnly    Boolean   @default(true)
+  maxTotalResources Int       @default(10)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  workspace         Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("workspace_entitlement")
+}
+
+model WorkspaceQuota {
+  id               String       @id @default(cuid())
+  workspaceId      String
+  resourceType     ResourceType
+  maxCount         Int
+  maxStorageMb     Int          @default(0)
+  maxMemoryMb      Int          @default(0)
+  maxCpuMillicores Int          @default(0)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  workspace        Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, resourceType])
+  @@map("workspace_quota")
+}
+
+model ResourceAllocation {
+  id            String       @id @default(cuid())
+  workspaceId   String
+  resourceId    String       @unique
+  resourceType  ResourceType
+  count         Int          @default(1)
+  storageMb     Int          @default(0)
+  memoryMb      Int          @default(0)
+  cpuMillicores Int          @default(0)
+  active        Boolean      @default(true)
+  reservedAt    DateTime     @default(now())
+  releasedAt    DateTime?
+  workspace     Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource      Resource     @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([workspaceId, resourceId])
+  @@index([workspaceId, resourceType, active])
+  @@map("resource_allocation")
+}
+
+model UsageEvent {
+  id                 String       @id @default(cuid())
+  workspaceId        String
+  resourceId         String?
+  resourceType       ResourceType
+  eventType          String
+  metricId           String?
+  quantity           BigInt?
+  unit               String?
+  observationType    String?
+  quality            String?
+  source             String?
+  windowStart        DateTime?
+  windowEnd          DateTime?
+  dedupKey           String?      @unique
+  countDelta         Int          @default(0)
+  storageMbDelta     Int          @default(0)
+  memoryMbDelta      Int          @default(0)
+  cpuMillicoresDelta Int          @default(0)
+  metadata           Json?
+  createdAt          DateTime     @default(now())
+  workspace          Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, metricId, createdAt])
+  @@map("usage_event")
+}
+
+model OutboxEvent {
+  id            String       @id @default(cuid())
+  workspaceId   String
+  aggregateType String
+  aggregateId   String
+  eventType     String
+  payload       Json
+  status        OutboxStatus @default(PENDING)
+  attempts      Int          @default(0)
+  availableAt   DateTime     @default(now())
+  dispatchedAt  DateTime?
+  lastError     String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  workspace     Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([status, availableAt])
+  @@index([workspaceId, createdAt])
+  @@map("outbox_event")
+}
+
+model IdempotencyRecord {
+  id           String    @id @default(cuid())
+  workspaceId  String
+  scope        String
+  key          String
+  requestHash  String
+  statusCode   Int
+  responseBody Json
+  createdAt    DateTime  @default(now())
+  expiresAt    DateTime
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, scope, key])
+  @@index([expiresAt])
+  @@map("idempotency_record")
+}
+
+enum UploadReservationStatus {
+  PENDING
+  COMMITTED
+  ABORTED
+  UNCERTAIN
+}
+
+model StorageBucket {
+  id                 String                     @id @default(cuid())
+  workspaceId        String
+  resourceId         String                     @unique
+  physicalBucket     String                     @unique
+  provider           String                     @default("SEAWEEDFS")
+  allocatedBytes     BigInt
+  usedBytes          BigInt                     @default(0)
+  reservedBytes      BigInt                     @default(0)
+  objectCount        Int                        @default(0)
+  accessMode         String                     @default("PRIVATE")
+  lastReconciledAt   DateTime?
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+  workspace          Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource           Resource                   @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+  objects            StorageObject[]
+  uploadReservations StorageUploadReservation[]
+  multipartUploads   StorageMultipartUpload[]
+  shareLinks         StorageShareLink[]
+
+  @@unique([workspaceId, resourceId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId])
+  @@map("storage_bucket")
+}
+
+model StorageObject {
+  id              String        @id @default(cuid())
+  workspaceId     String
+  bucketId        String
+  objectKey       String
+  sizeBytes       BigInt
+  contentType     String
+  etag            String?
+  sha256          String?
+  customMetadata  Json?
+  isFolderMarker  Boolean       @default(false)
+  createdByUserId String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  workspace       Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  bucket          StorageBucket @relation(fields: [workspaceId, bucketId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([bucketId, objectKey])
+  @@index([workspaceId, bucketId, objectKey])
+  @@map("storage_object")
+}
+
+model StorageShareLink {
+  id              String        @id @default(cuid())
+  workspaceId     String
+  bucketId        String
+  objectKey       String
+  tokenHash       String        @unique
+  createdByUserId String
+  label           String?
+  expiresAt       DateTime
+  revokedAt       DateTime?
+  downloadCount   Int           @default(0)
+  lastAccessedAt  DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  bucket          StorageBucket @relation(fields: [workspaceId, bucketId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, bucketId, createdAt])
+  @@index([workspaceId, bucketId, objectKey])
+  @@map("storage_share_link")
+}
+
+model StorageUploadReservation {
+  id                String                  @id @default(cuid())
+  workspaceId       String
+  bucketId          String
+  objectKey         String
+  reservedBytes     BigInt
+  actualBytes       BigInt?
+  status            UploadReservationStatus @default(PENDING)
+  requestedByUserId String?
+  expiresAt         DateTime
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+  workspace         Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  bucket            StorageBucket           @relation(fields: [workspaceId, bucketId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, bucketId, status])
+  @@index([status, expiresAt])
+  @@map("storage_upload_reservation")
+}
+
+enum BackupStatus {
+  PENDING
+  READY
+  FAILED
+  DELETED
+}
+
+model DatabaseInstance {
+  id                  String                       @id @default(cuid())
+  workspaceId         String
+  resourceId          String                       @unique
+  physicalDatabase    String                       @unique
+  ownerRole           String                       @unique
+  loginRole           String                       @unique
+  provider            String                       @default("POSTGRESQL")
+  host                String                       @default("127.0.0.1")
+  port                Int                          @default(5433)
+  allocatedBytes      BigInt
+  observedSizeBytes   BigInt                       @default(0)
+  lastMeasuredAt      DateTime?
+  connectionLimit     Int                          @default(5)
+  activeConnections   Int                          @default(0)
+  sslMode             String                       @default("disable")
+  credentialVersion   Int                          @default(1)
+  lastRotatedAt       DateTime?
+  backupScheduleCron  String?
+  backupRetentionDays Int                          @default(7)
+  lastBackupAt        DateTime?
+  statementTimeoutMs      Int                          @default(30000)
+  idleInTxTimeoutMs       Int                          @default(60000)
+  studioRole              String?                      @unique
+  studioEncryptedPassword String?
+  createdAt               DateTime                     @default(now())
+  updatedAt               DateTime                     @updatedAt
+  workspace               Workspace                    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource                Resource                     @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+  credentialDeliveries    DatabaseCredentialDelivery[]
+  backups                 DatabaseBackup[]
+  queryHistory            DatabaseQueryHistory[]
+  savedQueries            DatabaseSavedQuery[]
+
+  @@unique([workspaceId, resourceId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId])
+  @@map("database_instance")
+}
+
+enum StudioQueryMode {
+  READ_ONLY
+  WRITE
+}
+
+enum StudioQueryStatus {
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  TIMED_OUT
+}
+
+model DatabaseQueryHistory {
+  id          String            @id @default(cuid())
+  workspaceId String
+  databaseId  String
+  actorUserId String
+  mode        StudioQueryMode
+  status      StudioQueryStatus
+  durationMs  Int
+  rowCount    Int               @default(0)
+  errorCode   String?
+  createdAt   DateTime          @default(now())
+  database    DatabaseInstance  @relation(fields: [workspaceId, databaseId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, databaseId, createdAt])
+  @@map("database_query_history")
+}
+
+model DatabaseSavedQuery {
+  id              String           @id @default(cuid())
+  workspaceId     String
+  databaseId      String
+  createdByUserId String
+  name            String
+  description     String?
+  sqlText         String
+  mode            StudioQueryMode  @default(READ_ONLY)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  database        DatabaseInstance @relation(fields: [workspaceId, databaseId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, databaseId, updatedAt])
+  @@map("database_saved_query")
+}
+
+model DatabaseCredentialDelivery {
+  id                String           @id @default(cuid())
+  workspaceId       String
+  databaseId        String
+  credentialVersion Int
+  encryptedPassword String
+  retrievedAt       DateTime?
+  expiresAt         DateTime
+  createdAt         DateTime         @default(now())
+  workspace         Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  database          DatabaseInstance @relation(fields: [workspaceId, databaseId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, databaseId, credentialVersion])
+  @@map("database_credential_delivery")
+}
+
+model DatabaseBackup {
+  id                String            @id @default(cuid())
+  workspaceId       String
+  databaseId        String?
+  sourceResourceId  String
+  sourcePhysicalDb  String
+  filePath          String
+  sizeBytes         BigInt            @default(0)
+  sha256            String?
+  status            BackupStatus      @default(PENDING)
+  retentionDays     Int               @default(7)
+  errorMessage      String?
+  requestedByUserId String?
+  completedAt       DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  workspace         Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  database          DatabaseInstance? @relation(fields: [workspaceId, databaseId], references: [workspaceId, id], onDelete: SetNull)
+
+  @@index([workspaceId, databaseId, createdAt])
+  @@index([workspaceId, sourceResourceId, createdAt])
+  @@map("database_backup")
+}
+
+enum AuthClientType {
+  PUBLIC_PKCE
+  CONFIDENTIAL
+}
+
+model AuthInstance {
+  id                    String       @id @default(cuid())
+  workspaceId           String
+  resourceId            String       @unique
+  realmName             String       @unique
+  provider              String       @default("KEYCLOAK")
+  displayName           String
+  issuerUrl             String
+  discoveryUrl          String
+  jwksUrl               String
+  registrationAllowed   Boolean      @default(false)
+  passwordMinLength     Int          @default(12)
+  accessTokenLifespanSec Int         @default(300)
+  ssoSessionIdleSec     Int          @default(1800)
+  ssoSessionMaxSec      Int          @default(36000)
+  maxUsers              Int          @default(100)
+  maxClients            Int          @default(3)
+  observedUserCount     Int          @default(0)
+  observedEnabledUsers  Int          @default(0)
+  observedDisabledUsers Int          @default(0)
+  lastObservedAt        DateTime?
+  draftAppearanceJson        Json?
+  publishedAppearanceJson    Json?
+  previousAppearanceJson     Json?
+  appearanceVersion          Int                    @default(0)
+  appearanceUpdatedAt        DateTime?
+  draftEmailTemplatesJson    Json?
+  publishedEmailTemplatesJson Json?
+  previousEmailTemplatesJson Json?
+  emailTemplateVersion       Int                    @default(0)
+  emailTemplateUpdatedAt     DateTime?
+  createdAt                  DateTime               @default(now())
+  updatedAt                  DateTime               @updatedAt
+  workspace                  Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource                   Resource               @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+  clients                    AuthClient[]
+  brandingAssets             AuthBrandingAsset[]
+  identityProviders          AuthIdentityProvider[]
+
+  @@unique([workspaceId, resourceId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId])
+  @@map("auth_instance")
+}
+
+enum AuthIdentityProviderType {
+  GOOGLE
+  GITHUB
+  OIDC
+}
+
+model AuthIdentityProvider {
+  id                    String                   @id @default(cuid())
+  workspaceId           String
+  authInstanceId        String
+  providerType          AuthIdentityProviderType
+  alias                 String
+  displayName           String
+  enabled               Boolean                  @default(false)
+  clientId              String
+  encryptedClientSecret String
+  issuerUrl             String?
+  authorizationUrl      String?
+  tokenUrl              String?
+  jwksUrl               String?
+  userInfoUrl           String?
+  scopes                String                   @default("openid email profile")
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+  authInstance          AuthInstance             @relation(fields: [authInstanceId], references: [id], onDelete: Cascade)
+
+  @@unique([authInstanceId, alias])
+  @@index([workspaceId, authInstanceId])
+  @@map("auth_identity_provider")
+}
+
+model AuthBrandingAsset {
+  id             String       @id @default(cuid())
+  workspaceId    String
+  authInstanceId String
+  kind           String
+  objectKey      String       @unique
+  mimeType       String
+  sizeBytes      Int
+  width          Int
+  height         Int
+  createdAt      DateTime     @default(now())
+  authInstance   AuthInstance @relation(fields: [authInstanceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, authInstanceId])
+  @@map("auth_branding_asset")
+}
+
+model AuthClient {
+  id                 String                   @id @default(cuid())
+  workspaceId        String
+  authInstanceId     String
+  clientId           String
+  keycloakClientUuid String
+  name               String
+  clientType         AuthClientType
+  redirectUris       Json
+  webOrigins         Json
+  secretVersion      Int                      @default(1)
+  lastRotatedAt      DateTime?
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+  workspace          Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  authInstance       AuthInstance             @relation(fields: [workspaceId, authInstanceId], references: [workspaceId, id], onDelete: Cascade)
+  secretDeliveries   AuthCredentialDelivery[]
+
+  @@unique([authInstanceId, clientId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, authInstanceId])
+  @@map("auth_client")
+}
+
+model AuthCredentialDelivery {
+  id              String     @id @default(cuid())
+  workspaceId     String
+  authClientId    String
+  secretVersion   Int
+  encryptedSecret String
+  retrievedAt     DateTime?
+  expiresAt       DateTime
+  createdAt       DateTime   @default(now())
+  workspace       Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  authClient      AuthClient @relation(fields: [workspaceId, authClientId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, authClientId, secretVersion])
+  @@map("auth_credential_delivery")
+}
+
+enum SiteDomainStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  FAILED
+}
+
+enum DeploymentStatus {
+  UPLOADING
+  VALIDATING
+  DEPLOYING
+  READY
+  FAILED
+  SUPERSEDED
+}
+
+model StaticSite {
+  id                     String                        @id @default(cuid())
+  workspaceId            String
+  resourceId             String                        @unique
+  subdomainLabel         String
+  defaultHostname        String                        @unique
+  provider               String                        @default("STATIC_HOSTING")
+  spaMode                Boolean                       @default(true)
+  configJson             Json                          @default("{}")
+  activeDeploymentId     String?
+  retainedBytes          BigInt                        @default(0)
+  maxRetainedDeployments Int                           @default(3)
+  createdAt              DateTime                      @default(now())
+  updatedAt              DateTime                      @updatedAt
+  workspace              Workspace                     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource               Resource                      @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+  domains                SiteDomain[]
+  deployments            SiteDeployment[]
+  uploadReservations     DeploymentUploadReservation[]
+
+  @@unique([workspaceId, resourceId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId])
+  @@map("static_site")
+}
+
+model SiteDomain {
+  id                   String           @id @default(cuid())
+  workspaceId          String
+  siteId               String
+  hostname             String           @unique
+  isPrimary            Boolean          @default(false)
+  isCustom             Boolean          @default(false)
+  status               SiteDomainStatus @default(PENDING_VERIFICATION)
+  verificationTxtName  String?
+  verificationTxtValue String?
+  verifiedAt           DateTime?
+  verificationExpiresAt DateTime?
+  lastVerifiedAt       DateTime?
+  redirectTargetUrl    String?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+  workspace            Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  site                 StaticSite       @relation(fields: [workspaceId, siteId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, siteId])
+  @@map("site_domain")
+}
+
+model SiteDeployment {
+  id              String              @id @default(cuid())
+  workspaceId     String
+  siteId          String
+  versionNumber   Int
+  status          DeploymentStatus    @default(UPLOADING)
+  compressedBytes BigInt              @default(0)
+  extractedBytes  BigInt              @default(0)
+  fileCount       Int                 @default(0)
+  artifactSha256  String?
+  publishedPath   String?
+  errorCode       String?
+  errorMessage    String?
+  createdByUserId String?
+  previewEnabled  Boolean             @default(false)
+  previewHostname String?             @unique
+  previewExpiresAt DateTime?
+  sourceMetadataJson Json             @default("{}")
+  manifestSha256  String?
+  fileManifestJson Json?
+  publishedAt     DateTime?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  workspace       Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  site            StaticSite          @relation(fields: [workspaceId, siteId], references: [workspaceId, id], onDelete: Cascade)
+  artifact        DeploymentArtifact?
+
+  @@unique([siteId, versionNumber])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, siteId, createdAt])
+  @@map("site_deployment")
+}
+
+model DeploymentArtifact {
+  id              String         @id @default(cuid())
+  workspaceId     String
+  deploymentId    String         @unique
+  archivePath     String
+  sha256          String
+  compressedBytes BigInt
+  extractedBytes  BigInt
+  fileCount       Int
+  createdAt       DateTime       @default(now())
+  workspace       Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  deployment      SiteDeployment @relation(fields: [workspaceId, deploymentId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([workspaceId, deploymentId])
+  @@map("deployment_artifact")
+}
+
+model DeploymentUploadReservation {
+  id                String                  @id @default(cuid())
+  workspaceId       String
+  siteId            String
+  reservedBytes     BigInt
+  actualBytes       BigInt?
+  status            UploadReservationStatus @default(PENDING)
+  requestedByUserId String?
+  expiresAt         DateTime
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+  workspace         Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  site              StaticSite              @relation(fields: [workspaceId, siteId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, siteId, status])
+  @@map("deployment_upload_reservation")
+}
+
+
+enum ContainerDeploymentStatus {
+  QUEUED
+  BUILDING
+  PULLING
+  DEPLOYING
+  STARTING
+  HEALTH_CHECKING
+  READY
+  FAILED
+  STOPPED
+  SUPERSEDED
+}
+
+enum ContainerVolumeStatus {
+  AVAILABLE
+  ATTACHED
+  DELETING
+  DELETED
+}
+
+enum ContainerRuntimeState {
+  STOPPED
+  STARTING
+  RUNNING
+  FAILED
+  REMOVED
+}
+
+enum ContainerHealthStatus {
+  UNKNOWN
+  STARTING
+  HEALTHY
+  DEGRADED
+  STALLED
+  UNHEALTHY
+  STOPPED
+  FAILED
+  RECOVERING
+}
+
+enum ContainerDomainStatus {
+  ACTIVE
+  INACTIVE
+  FAILED
+}
+
+model ContainerApplication {
+  id                     String                         @id @default(cuid())
+  workspaceId            String
+  resourceId             String                         @unique
+  projectId              String
+  environmentId          String
+  subdomainLabel         String                         @unique
+  defaultHostname        String                         @unique
+  workloadType           String                         @default("WEB_SERVICE")
+  approvedImageKey       String
+  imageReference         String
+  imageDigest            String
+  containerPort          Int                            @default(80)
+  healthCheckPath        String                         @default("/")
+  healthIntervalSeconds  Int                            @default(30)
+  healthTimeoutSeconds   Int                            @default(5)
+  healthRetries          Int                            @default(3)
+  healthStartPeriodSeconds Int                          @default(10)
+  startupTimeoutSeconds  Int                            @default(30)
+  entrypointJson         Json?
+  commandJson            Json?
+  healthHeartbeatPath    String?
+  healthHeartbeatMaxAgeSec Int                          @default(120)
+  lastHeartbeatAt        DateTime?
+  healthDetailsJson      Json?
+  configVersion          Int                            @default(1)
+  runtimeState           ContainerRuntimeState          @default(STOPPED)
+  healthStatus           ContainerHealthStatus          @default(UNKNOWN)
+  activeDeploymentId     String?
+  activeContainerId      String?
+  activeContainerName    String?
+  cpuMillicoresLimit     Int                            @default(250)
+  memoryMbLimit          Int                            @default(256)
+  pidsLimit              Int                            @default(64)
+  tmpfsMbLimit           Int                            @default(32)
+  maxRetainedDeployments Int                            @default(3)
+  errorCode              String?
+  errorMessage           String?
+  repositoryId           String?
+  gitBranch              String?
+  gitSourceDir           String                         @default(".")
+  gitDockerfilePath      String                         @default("Dockerfile")
+  autoDeployEnabled      Boolean                        @default(false)
+  trustedSourceApproved  Boolean                        @default(false)
+  trustedApprovedByUserId String?
+  trustedApprovedCommitSha String?
+  webhookSecretCiphertext String?
+  consecutiveRecoveryFailures Int                       @default(0)
+  lastRecoveryAttemptAt  DateTime?
+  createdAt              DateTime                       @default(now())
+  updatedAt              DateTime                       @updatedAt
+  workspace              Workspace                      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource               Resource                       @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+  deployments            ContainerDeployment[]
+  envVars                ContainerEnvironmentVariable[]
+  observations           ContainerRuntimeObservation[]
+  domains                ContainerDomain[]
+  volumes                ContainerVolume[]
+  webhookDeliveries      ContainerWebhookDelivery[]
+  recoveryEvents         ContainerRecoveryEvent[]
+  serviceBindings        ContainerServiceBinding[]
+
+  @@unique([workspaceId, resourceId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId])
+  @@map("container_application")
+}
+
+model ContainerDeployment {
+  id                 String                        @id @default(cuid())
+  workspaceId        String
+  applicationId      String
+  versionNumber      Int
+  status             ContainerDeploymentStatus     @default(QUEUED)
+  approvedImageKey   String
+  imageReference     String
+  imageDigest        String
+  containerPort      Int
+  healthCheckPath    String                        @default("/")
+  containerId        String?
+  containerName      String?
+  envSnapshotJson    Json                          @default("{}")
+  configSnapshotJson Json                          @default("{}")
+  sourceMetadataJson Json                          @default("{}")
+  volumeSnapshotJson Json                          @default("[]")
+  configVersion      Int                           @default(1)
+  buildId            String?
+  gitCommitSha       String?
+  gitBranch          String?
+  gitCommitMessage   String?
+  rollbackFromDeploymentId String?
+  secretRefsJson     Json                          @default("[]")
+  errorCode          String?
+  errorMessage       String?
+  createdByUserId    String?
+  startedAt          DateTime?
+  readyAt            DateTime?
+  stoppedAt          DateTime?
+  createdAt          DateTime                      @default(now())
+  updatedAt          DateTime                      @updatedAt
+  workspace          Workspace                     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application        ContainerApplication          @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+  observations       ContainerRuntimeObservation[]
+
+  @@unique([applicationId, versionNumber])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, applicationId, createdAt])
+  @@map("container_deployment")
+}
+
+model ContainerEnvironmentVariable {
+  id              String               @id @default(cuid())
+  workspaceId     String
+  applicationId   String
+  key             String
+  isSecret        Boolean              @default(false)
+  isRequired      Boolean              @default(false)
+  secretId        String?
+  valuePlaintext  String?
+  valueCiphertext String?
+  valueIv         String?
+  valueTag        String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  workspace       Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application     ContainerApplication @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([applicationId, key])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, applicationId])
+  @@map("container_environment_variable")
+}
+
+model ContainerRuntimeObservation {
+  id               String                @id @default(cuid())
+  workspaceId      String
+  applicationId    String
+  deploymentId     String?
+  containerId      String?
+  runtimeState     ContainerRuntimeState
+  healthStatus     ContainerHealthStatus
+  cpuPercent       Float                 @default(0)
+  memoryUsageBytes BigInt                @default(0)
+  memoryLimitBytes BigInt                @default(0)
+  pidsCurrent      Int                   @default(0)
+  restartCount     Int                   @default(0)
+  observedAt       DateTime              @default(now())
+  workspace        Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application      ContainerApplication  @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+  deployment       ContainerDeployment?  @relation(fields: [workspaceId, deploymentId], references: [workspaceId, id], onDelete: SetNull)
+
+  @@index([workspaceId, applicationId, observedAt])
+  @@map("container_runtime_observation")
+}
+
+model ContainerDomain {
+  id                String                @id @default(cuid())
+  workspaceId       String
+  applicationId     String
+  hostname          String                @unique
+  isPrimary         Boolean               @default(true)
+  isCustom          Boolean               @default(false)
+  verificationToken  String?
+  verificationMethod String                @default("LOCAL_FIXTURE")
+  verifiedAt         DateTime?
+  certificateStatus  String                @default("PENDING")
+  certificateIssuer  String?
+  certificateExpiresAt DateTime?
+  status             ContainerDomainStatus @default(INACTIVE)
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  workspace         Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application       ContainerApplication  @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, applicationId])
+  @@map("container_domain")
+}
+
+model ContainerVolume {
+  id               String                @id @default(cuid())
+  workspaceId      String
+  applicationId    String?
+  name             String
+  dockerVolumeName String                @unique
+  mountPath        String                @default("/data")
+  sizeMb           Int                   @default(128)
+  usageBytes       BigInt                @default(0)
+  status           ContainerVolumeStatus @default(AVAILABLE)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+  workspace        Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application      ContainerApplication? @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: SetNull)
+
+  @@unique([workspaceId, name])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, applicationId])
+  @@map("container_volume")
+}
+
+model ContainerWebhookDelivery {
+  id            String               @id @default(cuid())
+  workspaceId   String
+  applicationId String
+  repositoryId  String
+  deliveryId    String
+  eventType     String
+  branch        String
+  commitSha     String
+  status        String               @default("ACCEPTED")
+  buildId       String?
+  createdAt     DateTime             @default(now())
+  workspace     Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application   ContainerApplication @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([applicationId, deliveryId])
+  @@index([workspaceId, applicationId, createdAt])
+  @@map("container_webhook_delivery")
+}
+
+model ContainerRecoveryEvent {
+  id            String               @id @default(cuid())
+  workspaceId   String
+  applicationId String
+  eventType     String
+  previousState String
+  targetState   String
+  containerName String?
+  status        String
+  message       String
+  createdAt     DateTime             @default(now())
+  workspace     Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application   ContainerApplication @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, applicationId, createdAt])
+  @@map("container_recovery_event")
+}
+
+model ContainerServiceBinding {
+  id            String               @id @default(cuid())
+  workspaceId   String
+  applicationId String
+  resourceId    String
+  resourceType  String
+  envVarPrefix  String
+  status        String               @default("ACTIVE")
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  workspace     Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application   ContainerApplication @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([applicationId, resourceId])
+  @@index([workspaceId, applicationId])
+  @@map("container_service_binding")
+}
+
+
+enum PlatformAdminRole {
+  PLATFORM_OWNER
+  PLATFORM_ADMIN
+  PLATFORM_OPERATOR
+  PLATFORM_AUDITOR
+}
+
+enum AccountAdminStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum ServiceAvailabilityState {
+  AVAILABLE
+  MAINTENANCE
+  DISABLED_FOR_NEW_RESOURCES
+}
+
+model PlatformAdminMember {
+  id                    String            @id @default(cuid())
+  userId                String            @unique
+  role                  PlatformAdminRole
+  isActive              Boolean           @default(true)
+  mfaEnabled            Boolean           @default(false)
+  mfaSecretEncrypted    String?
+  mfaRecoveryCodeHashes String[]          @default([])
+  mfaEnrolledAt         DateTime?
+  mfaVerifiedAt         DateTime?
+  grantedByUserId       String?
+  note                  String?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+  user                  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("platform_admin_member")
+}
+
+model PlatformBetaControl {
+  id                       String   @id @default(cuid())
+  key                      String   @unique @default("global")
+  inviteOnlyRegistration   Boolean  @default(false)
+  requireVerifiedEmail     Boolean  @default(true)
+  maxBetaUsers             Int      @default(100)
+  maxWorkspacesPerUser     Int      @default(5)
+  emergencyAdmissionFrozen Boolean  @default(false)
+  featureGatesJson         Json     @default("{}")
+  updatedByUserId          String?
+  updatedAt                DateTime @updatedAt
+
+  @@map("platform_beta_control")
+}
+
+model BetaInvitation {
+  id              String    @id @default(cuid())
+  email           String
+  tokenHash       String    @unique
+  tokenPrefix     String
+  note            String?
+  invitedByUserId String
+  expiresAt       DateTime
+  usedAt          DateTime?
+  usedByUserId    String?
+  revokedAt       DateTime?
+  createdAt       DateTime  @default(now())
+
+  @@index([email])
+  @@index([expiresAt])
+  @@map("beta_invitation")
+}
+
+model AbuseReport {
+  id             String   @id @default(cuid())
+  reporterEmail  String?
+  reporterUserId String?
+  targetType     String
+  targetValue    String
+  reason         String
+  status         String   @default("OPEN")
+  reviewedBy     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@map("abuse_report")
+}
+
+model UserAccountControl {
+  id                String             @id @default(cuid())
+  userId            String             @unique
+  status            AccountAdminStatus @default(ACTIVE)
+  suspensionReason  String?
+  suspendedAt       DateTime?
+  suspendedByUserId String?
+  restoredAt        DateTime?
+  restoredByUserId  String?
+  updatedAt         DateTime           @updatedAt
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_account_control")
+}
+
+model WorkspaceAdminControl {
+  id                String             @id @default(cuid())
+  workspaceId       String             @unique
+  status            AccountAdminStatus @default(ACTIVE)
+  suspensionReason  String?
+  suspendedAt       DateTime?
+  suspendedByUserId String?
+  restoredAt        DateTime?
+  restoredByUserId  String?
+  updatedAt         DateTime           @updatedAt
+  workspace         Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("workspace_admin_control")
+}
+
+model PlatformPlan {
+  id          String                @id @default(cuid())
+  code        String                @unique
+  name        String
+  description String
+  status      PlanStatus            @default(DRAFT)
+  isActive    Boolean               @default(true)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  versions    PlatformPlanVersion[]
+  assignments WorkspacePlanAssignment[]
+
+  @@map("platform_plan")
+}
+
+model PlatformPlanVersion {
+  id                String                    @id @default(cuid())
+  planId            String
+  versionNumber     Int
+  status            PlanStatus                @default(ACTIVE)
+  maxTotalResources Int
+  quotasJson        Json
+  isDefault         Boolean                   @default(false)
+  isImmutable       Boolean                   @default(false)
+  effectiveFrom     DateTime                  @default(now())
+  effectiveTo       DateTime?
+  createdAt         DateTime                  @default(now())
+  plan              PlatformPlan              @relation(fields: [planId], references: [id], onDelete: Cascade)
+  assignments       WorkspacePlanAssignment[]
+  pricingVersions   PricingVersion[]
+  billingStatements BillingStatement[]
+
+  @@unique([planId, versionNumber])
+  @@map("platform_plan_version")
+}
+
+model WorkspacePlanAssignment {
+  id                   String             @id @default(cuid())
+  workspaceId          String             @unique
+  planId               String
+  planVersionId        String
+  subscriptionStatus   SubscriptionStatus @default(FREE)
+  billingCycleStart    DateTime           @default(now())
+  billingCycleEnd      DateTime?
+  pendingPlanVersionId String?
+  cancelAtPeriodEnd    Boolean            @default(false)
+  canceledAt           DateTime?
+  gracePeriodEndsAt    DateTime?
+  lastRenewalAttemptAt DateTime?
+  lastBilledPeriodStart DateTime?
+  idempotencyKey       String?            @unique
+  assignedByUserId     String?
+  reason               String?
+  assignedAt           DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  workspace            Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  plan                 PlatformPlan       @relation(fields: [planId], references: [id], onDelete: Restrict)
+  planVersion          PlatformPlanVersion @relation(fields: [planVersionId], references: [id], onDelete: Restrict)
+
+  @@map("workspace_plan_assignment")
+}
+
+model WorkspaceEntitlementOverride {
+  id                String        @id @default(cuid())
+  workspaceId       String
+  resourceType      ResourceType?
+  maxTotalResources Int?
+  maxCount          Int?
+  maxStorageMb      Int?
+  maxMemoryMb       Int?
+  maxCpuMillicores  Int?
+  reason            String
+  expiresAt         DateTime?
+  isActive          Boolean       @default(true)
+  createdByUserId   String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  workspace         Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, isActive])
+  @@map("workspace_entitlement_override")
+}
+
+model ServiceAvailabilityConfig {
+  id              String                   @id @default(cuid())
+  resourceType    ResourceType             @unique
+  state           ServiceAvailabilityState @default(AVAILABLE)
+  message         String?
+  updatedByUserId String?
+  updatedAt       DateTime                 @updatedAt
+
+  @@map("service_availability_config")
+}
+
+model PlatformCapacityConfig {
+  id                     String       @id @default(cuid())
+  resourceType           ResourceType @unique
+  maxGlobalCount         Int
+  maxGlobalStorageMb     Int
+  maxGlobalMemoryMb      Int
+  maxGlobalCpuMillicores Int
+  updatedByUserId        String?
+  updatedAt              DateTime     @updatedAt
+
+  @@map("platform_capacity_config")
+}
+
+model PlatformAdminAuditEvent {
+  id            String            @id @default(cuid())
+  actorUserId   String
+  actorRole     PlatformAdminRole
+  action        String
+  targetType    String
+  targetId      String
+  reason        String
+  correlationId String?
+  outcome       String            @default("SUCCEEDED")
+  metadata      Json              @default("{}")
+  createdAt     DateTime          @default(now())
+  actor         User              @relation("PlatformAdminAuditActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([targetType, targetId])
+  @@map("platform_admin_audit_event")
+}
+
+
+model DeveloperApiKey {
+  id              String       @id @default(cuid())
+  workspaceId     String
+  creatorUserId   String
+  projectId       String?
+  environmentId   String?
+  name            String
+  description     String?
+  keyPrefix       String
+  keyId           String       @unique
+  secretHash      String
+  scopes          String[]
+  expiresAt       DateTime
+  lastUsedAt      DateTime?
+  lastUsedIp      String?
+  revokedAt       DateTime?
+  revokedByUserId String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  workspace       Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  creator         User         @relation("ApiKeyCreator", fields: [creatorUserId], references: [id], onDelete: Cascade)
+  project         Project?     @relation(fields: [workspaceId, projectId], references: [workspaceId, id], onDelete: Cascade)
+  environment     Environment? @relation(fields: [workspaceId, projectId, environmentId], references: [workspaceId, projectId, id], onDelete: Cascade)
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, creatorUserId])
+  @@index([creatorUserId])
+  @@map("developer_api_key")
+}
+
+model WorkspacePlanHistory {
+  id                 String             @id @default(cuid())
+  workspaceId        String
+  planId             String
+  planVersionId      String
+  subscriptionStatus SubscriptionStatus
+  effectiveFrom      DateTime           @default(now())
+  effectiveTo        DateTime?
+  actorUserId        String?
+  reason             String?
+  createdAt          DateTime           @default(now())
+  workspace          Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, effectiveFrom])
+  @@map("workspace_plan_history")
+}
+
+model PricingVersion {
+  id                 String              @id @default(cuid())
+  code               String              @unique
+  planVersionId      String
+  currency           String              @default("INR")
+  monthlyBaseMinor   Int                 @default(0)
+  status             PlanStatus          @default(DRAFT)
+  isSyntheticFixture Boolean             @default(false)
+  effectiveFrom      DateTime            @default(now())
+  effectiveTo        DateTime?
+  createdByUserId    String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  planVersion        PlatformPlanVersion @relation(fields: [planVersionId], references: [id], onDelete: Restrict)
+  rates              PricingRate[]
+  billingStatements  BillingStatement[]
+
+  @@index([planVersionId, status])
+  @@map("pricing_version")
+}
+
+model PricingRate {
+  id                String         @id @default(cuid())
+  pricingVersionId  String
+  metricId          String
+  serviceType       ResourceType?
+  unit              String
+  includedQuantity  BigInt         @default(0)
+  unitPriceMinorNum BigInt         @default(0)
+  unitPriceMinorDen BigInt         @default(1)
+  billingUnitStep   BigInt         @default(1)
+  isBillable        Boolean        @default(false)
+  createdAt         DateTime       @default(now())
+  pricingVersion    PricingVersion @relation(fields: [pricingVersionId], references: [id], onDelete: Cascade)
+
+  @@unique([pricingVersionId, metricId])
+  @@map("pricing_rate")
+}
+
+model UsageAggregate {
+  id                String        @id @default(cuid())
+  workspaceId       String
+  resourceId        String?
+  resourceType      ResourceType?
+  metricId          String
+  periodType        String
+  periodStart       DateTime
+  periodEnd         DateTime
+  unit              String
+  aggregationMethod String
+  observedTotal     BigInt        @default(0)
+  sampleCount       Int           @default(0)
+  missingCount      Int           @default(0)
+  quality           String        @default("OBSERVED")
+  lastObservedAt    DateTime?
+  updatedAt         DateTime      @updatedAt
+  workspace         Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, resourceId, metricId, periodType, periodStart])
+  @@index([workspaceId, periodType, periodStart])
+  @@map("usage_aggregate")
+}
+
+model WorkspaceBudgetConfig {
+  id                String    @id @default(cuid())
+  workspaceId       String    @unique
+  monthlyBudgetMinor Int?
+  thresholdPercents Int[]     @default([80, 90, 100])
+  notifyInApp       Boolean   @default(true)
+  updatedAt         DateTime  @updatedAt
+  workspace         Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("workspace_budget_config")
+}
+
+model WorkspaceUsageAlert {
+  id                 String    @id @default(cuid())
+  workspaceId        String
+  metricId           String
+  periodStart        DateTime
+  thresholdPercent   Int
+  utilizationPercent Int
+  message            String
+  acknowledgedAt     DateTime?
+  createdAt          DateTime  @default(now())
+  workspace          Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, metricId, periodStart, thresholdPercent])
+  @@index([workspaceId, createdAt])
+  @@map("workspace_usage_alert")
+}
+
+model BillingStatement {
+  id                    String              @id @default(cuid())
+  workspaceId           String
+  planVersionId         String
+  pricingVersionId      String?
+  periodStart           DateTime
+  periodEnd             DateTime
+  currency              String              @default("INR")
+  baseAmountMinor       Int                 @default(0)
+  usageAmountMinor      Int                 @default(0)
+  adjustmentAmountMinor Int                 @default(0)
+  totalAmountMinor      Int                 @default(0)
+  status                StatementStatus     @default(DRAFT)
+  calculationSnapshot   Json                @default("{}")
+  incompleteDataWarning Boolean             @default(false)
+  finalizedAt           DateTime?
+  finalizedByUserId     String?
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  workspace             Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  planVersion           PlatformPlanVersion @relation(fields: [planVersionId], references: [id], onDelete: Restrict)
+  pricingVersion        PricingVersion?     @relation(fields: [pricingVersionId], references: [id], onDelete: Restrict)
+  lineItems             BillingLineItem[]
+  adjustments           BillingAdjustment[]
+
+  @@index([workspaceId, periodStart, periodEnd, status])
+  @@map("billing_statement")
+}
+
+model BillingLineItem {
+  id                String           @id @default(cuid())
+  statementId       String
+  serviceType       ResourceType?
+  metricId          String?
+  description       String
+  quantity          BigInt
+  includedQuantity  BigInt           @default(0)
+  billableQuantity  BigInt           @default(0)
+  unit              String
+  unitPriceMinorNum BigInt           @default(0)
+  unitPriceMinorDen BigInt           @default(1)
+  amountMinor       Int              @default(0)
+  isEstimated       Boolean          @default(false)
+  statement         BillingStatement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+
+  @@index([statementId])
+  @@map("billing_line_item")
+}
+
+model BillingAdjustment {
+  id              String            @id @default(cuid())
+  workspaceId     String
+  statementId     String?
+  periodStart     DateTime
+  periodEnd       DateTime
+  amountMinor     Int
+  reason          String
+  createdByUserId String
+  createdAt       DateTime          @default(now())
+  workspace       Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  statement       BillingStatement? @relation(fields: [statementId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, periodStart])
+  @@map("billing_adjustment")
+}
+
+model InfraCostConfig {
+  id                 String   @id @default(cuid())
+  category           String   @unique
+  label              String
+  monthlyCostMinor   Int?
+  currency           String   @default("INR")
+  allocationDimension String
+  notes              String?
+  updatedByUserId    String?
+  updatedAt          DateTime @updatedAt
+
+  @@map("infra_cost_config")
+}
+
+model MeteringRunRecord {
+  id               String    @id @default(cuid())
+  windowKey        String    @unique
+  windowStart      DateTime
+  windowEnd        DateTime
+  status           String
+  collectedCount   Int       @default(0)
+  unavailableCount Int       @default(0)
+  errorSummary     String?
+  startedAt        DateTime  @default(now())
+  completedAt      DateTime?
+
+  @@index([startedAt])
+  @@map("metering_run_record")
+}
+
+model StorageMultipartUpload {
+  id              String        @id @default(cuid())
+  workspaceId     String
+  bucketId        String
+  objectKey       String
+  contentType     String        @default("application/octet-stream")
+  totalSizeBytes  BigInt?
+  uploadedBytes   BigInt        @default(0)
+  partCount       Int           @default(0)
+  partsJson       Json          @default("[]")
+  status          String        @default("IN_PROGRESS")
+  expiresAt       DateTime
+  createdByUserId String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  workspace       Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  bucket          StorageBucket @relation(fields: [workspaceId, bucketId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, bucketId, status])
+  @@index([status, expiresAt])
+  @@map("storage_multipart_upload")
+}
+
+enum BuildStatus {
+  QUEUED
+  PREPARING
+  BUILDING
+  PUSHING
+  SUCCEEDED
+  FAILED
+  CANCELED
+}
+
+model ContainerImageRepo {
+  id             String                   @id @default(cuid())
+  workspaceId    String
+  projectId      String
+  environmentId  String
+  name           String
+  repositoryPath String                   @unique
+  totalBytes     BigInt                   @default(0)
+  retentionCount Int                      @default(5)
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @updatedAt
+  workspace      Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  artifacts      ContainerImageArtifact[]
+  builds         ContainerBuild[]
+
+  @@unique([workspaceId, id])
+  @@unique([workspaceId, name])
+  @@index([workspaceId])
+  @@map("container_image_repo")
+}
+
+model ContainerImageArtifact {
+  id                   String             @id @default(cuid())
+  workspaceId          String
+  repoId               String
+  buildId              String?
+  tag                  String
+  digest               String
+  sizeBytes            BigInt             @default(0)
+  isPinnedByDeployment Boolean            @default(false)
+  createdAt            DateTime           @default(now())
+  workspace            Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  repo                 ContainerImageRepo @relation(fields: [workspaceId, repoId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([repoId, digest])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, repoId])
+  @@map("container_image_artifact")
+}
+
+model ContainerBuild {
+  id                String             @id @default(cuid())
+  workspaceId       String
+  projectId         String
+  environmentId     String
+  repoId            String
+  applicationId     String?
+  sourceType        String             @default("TRUSTED_FIXTURE")
+  fixtureKey        String
+  dockerfilePath    String?
+  sourceArchivePath String?
+  sourceSha256      String?
+  sourceBytes       BigInt             @default(0)
+  repositoryId      String?
+  gitBranch         String?
+  gitCommitSha      String?
+  gitCommitMessage  String?
+  gitSourceDir      String?
+  triggerSource     String             @default("MANUAL")
+  webhookDeliveryId String?
+  attemptCount      Int                @default(1)
+  status            BuildStatus        @default(QUEUED)
+  imageDigest       String?
+  imageTag          String?
+  durationMs        Int?
+  logsText          String?
+  errorMessage      String?
+  createdByUserId   String?
+  startedAt         DateTime?
+  finishedAt        DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  workspace         Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  repo              ContainerImageRepo @relation(fields: [workspaceId, repoId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, createdAt])
+  @@map("container_build")
+}
+
+enum ApplicationStatus {
+  DRAFT
+  PROVISIONING
+  READY
+  PARTIAL_FAILURE
+  FAILED
+  ARCHIVED
+}
+
+enum ApplicationBindingMode {
+  CREATE_NEW
+  ATTACH_EXISTING
+}
+
+enum ApplicationRunStatus {
+  RUNNING
+  SUCCEEDED
+  PARTIAL_FAILURE
+  FAILED
+}
+
+enum ApplicationStepStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+  SKIPPED
+}
+
+model ApplicationTemplateVersion {
+  id               String        @id @default(cuid())
+  templateSlug     String
+  version          String
+  name             String
+  description      String
+  capabilitiesJson Json
+  limitationsJson  Json
+  isActive         Boolean       @default(true)
+  createdAt        DateTime      @default(now())
+  applications     Application[]
+
+  @@unique([templateSlug, version])
+  @@map("application_template_version")
+}
+
+model Application {
+  id                String                       @id @default(cuid())
+  workspaceId       String
+  projectId         String
+  environmentId     String
+  templateVersionId String
+  name              String
+  slug              String
+  status            ApplicationStatus            @default(DRAFT)
+  configJson        Json?
+  createdByUserId   String?
+  idempotencyKey    String?
+  archivedAt        DateTime?
+  createdAt         DateTime                     @default(now())
+  updatedAt         DateTime                     @updatedAt
+  templateVersion   ApplicationTemplateVersion   @relation(fields: [templateVersionId], references: [id])
+  bindings          ApplicationResourceBinding[]
+  runs              ApplicationProvisioningRun[]
+  repositoryBindings ApplicationRepositoryBinding[]
+  pipelineDefinitions PipelineDefinition[]
+  pipelineRuns      PipelineRun[]
+
+  @@unique([workspaceId, id])
+  @@unique([workspaceId, environmentId, slug])
+  @@unique([workspaceId, idempotencyKey])
+  @@index([workspaceId, createdAt])
+  @@map("application")
+}
+
+model ApplicationResourceBinding {
+  id            String                 @id @default(cuid())
+  workspaceId   String
+  applicationId String
+  slotKey       String
+  resourceType  ResourceType
+  bindingMode   ApplicationBindingMode
+  resourceId    String?
+  createdByApp  Boolean                @default(false)
+  status        String                 @default("PENDING")
+  lastError     String?
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+  application   Application            @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([applicationId, slotKey])
+  @@index([workspaceId, applicationId])
+  @@map("application_resource_binding")
+}
+
+model ApplicationProvisioningRun {
+  id                String                        @id @default(cuid())
+  workspaceId       String
+  applicationId     String
+  status            ApplicationRunStatus          @default(RUNNING)
+  triggeredByUserId String?
+  startedAt         DateTime                      @default(now())
+  finishedAt        DateTime?
+  errorMessage      String?
+  createdAt         DateTime                      @default(now())
+  application       Application                   @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+  steps             ApplicationProvisioningStep[]
+
+  @@index([workspaceId, applicationId, createdAt])
+  @@map("application_provisioning_run")
+}
+
+model ApplicationProvisioningStep {
+  id           String                     @id @default(cuid())
+  runId        String
+  stepOrder    Int
+  stepKey      String
+  resourceType ResourceType?
+  bindingId    String?
+  status       ApplicationStepStatus      @default(PENDING)
+  attemptCount Int                        @default(0)
+  errorMessage String?
+  startedAt    DateTime?
+  finishedAt   DateTime?
+  run          ApplicationProvisioningRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, stepKey])
+  @@index([runId, stepOrder])
+  @@map("application_provisioning_step")
+}
+
+enum QueueJobStatus {
+  WAITING
+  DELAYED
+  ACTIVE
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum ScheduleOverlapPolicy {
+  SKIP
+  ALLOW
+}
+
+enum ScheduleMissedPolicy {
+  SKIP
+  RUN_ONCE
+}
+
+enum ScheduleRunStatus {
+  SUCCEEDED
+  FAILED
+  SKIPPED
+}
+
+model CacheInstance {
+  id                String       @id @default(cuid())
+  workspaceId       String
+  resourceId        String       @unique
+  maxKeys           Int          @default(1000)
+  maxMemoryBytes    BigInt       @default(16777216)
+  defaultTtlSeconds Int          @default(3600)
+  evictionPolicy    String       @default("VOLATILE_LRU")
+  keyCount          Int          @default(0)
+  usedBytes         BigInt       @default(0)
+  hitCount          BigInt       @default(0)
+  missCount         BigInt       @default(0)
+  opCount           BigInt       @default(0)
+  expiredCount      BigInt       @default(0)
+  evictedCount      BigInt       @default(0)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  workspace         Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource          Resource     @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+  entries           CacheEntry[]
+
+  @@unique([workspaceId, resourceId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId])
+  @@map("cache_instance")
+}
+
+model CacheEntry {
+  id             String        @id @default(cuid())
+  workspaceId    String
+  cacheId        String
+  key            String
+  valueJson      String
+  valueType      String        @default("STRING")
+  sizeBytes      Int
+  expiresAt      DateTime?
+  lastAccessedAt DateTime      @default(now())
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  workspace      Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  cache          CacheInstance @relation(fields: [workspaceId, cacheId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([cacheId, key])
+  @@index([cacheId, expiresAt])
+  @@index([cacheId, lastAccessedAt])
+  @@map("cache_entry")
+}
+
+model MessageQueue {
+  id                  String     @id @default(cuid())
+  workspaceId         String
+  resourceId          String     @unique
+  isPaused            Boolean    @default(false)
+  maxDepth            Int        @default(1000)
+  maxPayloadBytes     Int        @default(65536)
+  defaultMaxAttempts  Int        @default(3)
+  defaultBackoffMs    Int        @default(5000)
+  defaultLeaseSeconds Int        @default(30)
+  retentionHours      Int        @default(24)
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  workspace           Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource            Resource   @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+  jobs                QueueJob[]
+
+  @@unique([workspaceId, resourceId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId])
+  @@map("message_queue")
+}
+
+model QueueJob {
+  id              String         @id @default(cuid())
+  workspaceId     String
+  queueId         String
+  name            String
+  payloadJson     Json
+  payloadBytes    Int
+  status          QueueJobStatus @default(WAITING)
+  priority        Int            @default(0)
+  attempts        Int            @default(0)
+  maxAttempts     Int            @default(3)
+  backoffMs       Int            @default(5000)
+  availableAt     DateTime       @default(now())
+  leaseToken      String?
+  leaseOwner      String?
+  leaseExpiresAt  DateTime?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  failedAt        DateTime?
+  durationMs      Int?
+  errorCode       String?
+  errorMessage    String?
+  resultJson      Json?
+  createdByUserId String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  workspace       Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  queue           MessageQueue   @relation(fields: [workspaceId, queueId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([workspaceId, id])
+  @@index([queueId, status, availableAt, priority])
+  @@map("queue_job")
+}
+
+model ScheduledJob {
+  id                String                @id @default(cuid())
+  workspaceId       String
+  resourceId        String                @unique
+  name              String
+  cronExpression    String
+  timezone          String                @default("UTC")
+  enabled           Boolean               @default(true)
+  targetType        String                @default("MESSAGE_QUEUE")
+  targetQueueId     String?
+  targetJobName     String                @default("scheduled-task")
+  targetPayloadJson Json                  @default("{}")
+  overlapPolicy     ScheduleOverlapPolicy @default(SKIP)
+  missedPolicy      ScheduleMissedPolicy  @default(SKIP)
+  maxRetries        Int                   @default(3)
+  timeoutSeconds    Int                   @default(30)
+  nextRunAt         DateTime
+  lastRunAt         DateTime?
+  lastStatus        ScheduleRunStatus?
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  workspace         Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  resource          Resource              @relation(fields: [workspaceId, resourceId], references: [workspaceId, id], onDelete: Cascade)
+  runs              ScheduledJobRun[]
+
+  @@unique([workspaceId, resourceId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, enabled, nextRunAt])
+  @@map("scheduled_job")
+}
+
+model ScheduledJobRun {
+  id               String            @id @default(cuid())
+  workspaceId      String
+  scheduleId       String
+  occurrenceKey    String
+  status           ScheduleRunStatus
+  targetQueueJobId String?
+  triggeredBy      String            @default("SCHEDULER")
+  errorMessage     String?
+  durationMs       Int?
+  startedAt        DateTime          @default(now())
+  finishedAt       DateTime?
+  workspace        Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  schedule         ScheduledJob      @relation(fields: [workspaceId, scheduleId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([scheduleId, occurrenceKey])
+  @@index([workspaceId, scheduleId, startedAt])
+  @@map("scheduled_job_run")
+}
+
+enum SecretStatus {
+  ACTIVE
+  REVOKED
+}
+
+model Secret {
+  id                   String            @id @default(cuid())
+  workspaceId          String
+  projectId            String
+  environmentId        String
+  name                 String
+  description          String?
+  backend              String            @default("AES_256_GCM_ENV_KEY")
+  status               SecretStatus      @default(ACTIVE)
+  currentVersion       Int               @default(1)
+  rotationIntervalDays Int?
+  lastRotatedAt        DateTime          @default(now())
+  createdByUserId      String?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  workspace            Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  environment          Environment       @relation(fields: [workspaceId, projectId, environmentId], references: [workspaceId, projectId, id], onDelete: Cascade)
+  versions             SecretVersion[]
+  bindings             SecretBinding[]
+  accessLogs           SecretAccessLog[]
+
+  @@unique([environmentId, name])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, projectId, environmentId])
+  @@map("secret")
+}
+
+model SecretVersion {
+  id              String    @id @default(cuid())
+  workspaceId     String
+  secretId        String
+  version         Int
+  ciphertext      String
+  keyVersion      String    @default("v1")
+  checksumSha256  String
+  createdByUserId String?
+  createdAt       DateTime  @default(now())
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  secret          Secret    @relation(fields: [workspaceId, secretId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([secretId, version])
+  @@index([workspaceId, secretId])
+  @@map("secret_version")
+}
+
+model SecretBinding {
+  id               String    @id @default(cuid())
+  workspaceId      String
+  secretId         String
+  targetType       String
+  targetId         String
+  envVarName       String
+  pinnedVersion    Int?
+  appliedVersion   Int?
+  redeployRequired Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  workspace        Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  secret           Secret    @relation(fields: [workspaceId, secretId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([targetType, targetId, envVarName])
+  @@index([workspaceId, secretId])
+  @@map("secret_binding")
+}
+
+model SecretAccessLog {
+  id        String    @id @default(cuid())
+  workspaceId String
+  secretId  String
+  actorType String
+  actorId   String
+  action    String
+  version   Int?
+  createdAt DateTime  @default(now())
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  secret    Secret    @relation(fields: [workspaceId, secretId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, secretId, createdAt])
+  @@map("secret_access_log")
+}
+
+enum PipelineRunStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  BLOCKED
+}
+
+enum PipelineStageStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+  SKIPPED
+  BLOCKED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Repository {
+  id               String                         @id @default(cuid())
+  workspaceId      String
+  name             String
+  slug             String
+  provider         String                         @default("LOCAL_MANAGED_GIT")
+  defaultBranch    String                         @default("main")
+  storagePath      String
+  headCommitSha    String?
+  headCommitMessage String?
+  templateSourceKey String?
+  status           String                         @default("ACTIVE")
+  createdByUserId  String?
+  createdAt        DateTime                       @default(now())
+  updatedAt        DateTime                       @updatedAt
+  workspace        Workspace                      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  bindings         ApplicationRepositoryBinding[]
+  pipelineRuns     PipelineRun[]
+
+  @@unique([workspaceId, slug])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, createdAt])
+  @@map("repository")
+}
+
+model ApplicationRepositoryBinding {
+  id              String      @id @default(cuid())
+  workspaceId     String
+  applicationId   String
+  repositoryId    String
+  branch          String      @default("main")
+  autoTrigger     Boolean     @default(false)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  workspace       Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application     Application @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+  repository      Repository  @relation(fields: [workspaceId, repositoryId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([applicationId, repositoryId])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, applicationId])
+  @@map("application_repository_binding")
+}
+
+model PipelineDefinition {
+  id               String               @id @default(cuid())
+  workspaceId      String
+  applicationId    String
+  projectId        String
+  environmentId    String
+  name             String
+  runnerType       String               @default("TRUSTED_FIXTURE_PIPELINE")
+  triggerBranch    String               @default("main")
+  requireApproval  Boolean              @default(false)
+  stagesConfigJson Json                 @default("[]")
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  workspace        Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  application      Application          @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+  environment      Environment          @relation(fields: [workspaceId, projectId, environmentId], references: [workspaceId, projectId, id], onDelete: Cascade)
+  runs             PipelineRun[]
+
+  @@unique([applicationId, environmentId, name])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, applicationId])
+  @@map("pipeline_definition")
+}
+
+model PipelineRun {
+  id               String               @id @default(cuid())
+  workspaceId      String
+  pipelineId       String
+  applicationId    String
+  repositoryId     String
+  projectId        String
+  environmentId    String
+  runNumber        Int
+  commitSha        String
+  branch           String
+  status           PipelineRunStatus    @default(QUEUED)
+  triggerSource    String               @default("MANUAL")
+  idempotencyKey   String?
+  triggeredByUserId String?
+  errorCode        String?
+  errorMessage     String?
+  deployedSiteId   String?
+  deployedVersion  Int?
+  deployedUrl      String?
+  startedAt        DateTime?
+  finishedAt       DateTime?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  workspace        Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  pipeline         PipelineDefinition   @relation(fields: [workspaceId, pipelineId], references: [workspaceId, id], onDelete: Cascade)
+  application      Application          @relation(fields: [workspaceId, applicationId], references: [workspaceId, id], onDelete: Cascade)
+  repository       Repository           @relation(fields: [workspaceId, repositoryId], references: [workspaceId, id], onDelete: Cascade)
+  environment      Environment          @relation(fields: [workspaceId, projectId, environmentId], references: [workspaceId, projectId, id], onDelete: Cascade)
+  stages           PipelineStage[]
+  artifacts        PipelineArtifact[]
+  approvals        DeploymentApproval[]
+
+  @@unique([pipelineId, runNumber])
+  @@unique([workspaceId, idempotencyKey])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, pipelineId, createdAt])
+  @@map("pipeline_run")
+}
+
+model PipelineStage {
+  id            String              @id @default(cuid())
+  workspaceId   String
+  pipelineRunId String
+  stageOrder    Int
+  stageKey      String
+  label         String
+  status        PipelineStageStatus @default(PENDING)
+  logOutput     String              @default("")
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  workspace     Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  pipelineRun   PipelineRun         @relation(fields: [workspaceId, pipelineRunId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([pipelineRunId, stageKey])
+  @@unique([workspaceId, id])
+  @@index([workspaceId, pipelineRunId, stageOrder])
+  @@map("pipeline_stage")
+}
+
+model PipelineArtifact {
+  id            String      @id @default(cuid())
+  workspaceId   String
+  pipelineRunId String
+  commitSha     String
+  artifactPath  String
+  sha256        String
+  sizeBytes     BigInt
+  fileCount     Int
+  createdAt     DateTime    @default(now())
+  workspace     Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  pipelineRun   PipelineRun @relation(fields: [workspaceId, pipelineRunId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, pipelineRunId])
+  @@map("pipeline_artifact")
+}
+
+model DeploymentApproval {
+  id               String         @id @default(cuid())
+  workspaceId      String
+  pipelineRunId    String
+  projectId        String
+  environmentId    String
+  status           ApprovalStatus @default(PENDING)
+  requestedByUserId String?
+  decidedByUserId  String?
+  decisionReason   String?
+  decidedAt        DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  workspace        Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  pipelineRun      PipelineRun    @relation(fields: [workspaceId, pipelineRunId], references: [workspaceId, id], onDelete: Cascade)
+  environment      Environment    @relation(fields: [workspaceId, projectId, environmentId], references: [workspaceId, projectId, id], onDelete: Cascade)
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, pipelineRunId])
+  @@map("deployment_approval")
+}
+
+enum ResourceHealthState {
+  HEALTHY
+  DEGRADED
+  UNHEALTHY
+  STOPPED
+  STALE
+  UNAVAILABLE
+}
+
+enum LogSeverity {
+  DEBUG
+  INFO
+  WARN
+  ERROR
+  FATAL
+}
+
+enum AlertConditionType {
+  CONTAINER_UNHEALTHY
+  CONTAINER_MEMORY_HIGH
+  DATABASE_CONNECTIONS_HIGH
+  STORAGE_QUOTA_HIGH
+  QUEUE_FAILED_HIGH
+  SCHEDULE_FAILED
+  PIPELINE_FAILED
+  MONITORING_UNAVAILABLE
+}
+
+enum AlertIncidentStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+enum AlertDeliveryChannel {
+  IN_DASHBOARD
+  EMAIL
+  WEBHOOK
+}
+
+enum AlertDeliveryStatus {
+  DELIVERED
+  FAILED
+  DISABLED
+}
+
+model ResourceMetricSample {
+  id            String    @id @default(cuid())
+  workspaceId   String
+  projectId     String?
+  environmentId String?
+  resourceId    String
+  resourceType  String
+  metricKey     String
+  value         Float
+  unit          String
+  source        String
+  isUnavailable Boolean   @default(false)
+  windowKey     String
+  collectedAt   DateTime  @default(now())
+  workspace     Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, resourceId, metricKey, windowKey])
+  @@index([workspaceId, resourceId, metricKey, collectedAt])
+  @@index([workspaceId, collectedAt])
+  @@map("resource_metric_sample")
+}
+
+model ResourceHealthSample {
+  id            String              @id @default(cuid())
+  workspaceId   String
+  projectId     String?
+  environmentId String?
+  resourceId    String
+  resourceType  String
+  state         ResourceHealthState
+  reason        String?
+  latencyMs     Int?
+  source        String
+  checkedAt     DateTime            @default(now())
+  workspace     Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, resourceId, checkedAt])
+  @@index([workspaceId, state, checkedAt])
+  @@map("resource_health_sample")
+}
+
+model OperationalLogEntry {
+  id            String      @id @default(cuid())
+  workspaceId   String
+  projectId     String?
+  environmentId String?
+  resourceId    String?
+  serviceType   String
+  severity      LogSeverity @default(INFO)
+  source        String
+  message       String
+  redacted      Boolean     @default(false)
+  sizeBytes     Int         @default(0)
+  occurredAt    DateTime    @default(now())
+  createdAt     DateTime    @default(now())
+  workspace     Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, occurredAt])
+  @@index([workspaceId, serviceType, severity, occurredAt])
+  @@index([workspaceId, resourceId, occurredAt])
+  @@map("operational_log_entry")
+}
+
+model AlertRule {
+  id                    String             @id @default(cuid())
+  workspaceId           String
+  projectId             String?
+  environmentId         String?
+  resourceId            String?
+  name                  String
+  conditionType         AlertConditionType
+  threshold             Float
+  evaluationIntervalSec Int                @default(60)
+  sustainedSeconds      Int                @default(60)
+  cooldownSeconds       Int                @default(300)
+  enabled               Boolean            @default(true)
+  lastEvaluatedAt       DateTime?
+  lastTriggeredAt       DateTime?
+  createdByUserId       String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  workspace             Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  incidents             AlertIncident[]
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, enabled])
+  @@map("alert_rule")
+}
+
+model AlertIncident {
+  id                   String              @id @default(cuid())
+  workspaceId          String
+  ruleId               String
+  resourceId           String?
+  dedupKey             String
+  status               AlertIncidentStatus @default(OPEN)
+  conditionType        AlertConditionType
+  summary              String
+  observedValue        Float?
+  thresholdValue       Float?
+  openedAt             DateTime            @default(now())
+  acknowledgedAt       DateTime?
+  acknowledgedByUserId String?
+  resolvedAt           DateTime?
+  lastEvaluatedAt      DateTime            @default(now())
+  workspace            Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  rule                 AlertRule           @relation(fields: [workspaceId, ruleId], references: [workspaceId, id], onDelete: Cascade)
+  deliveries           AlertDelivery[]
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, status, openedAt])
+  @@index([workspaceId, dedupKey, status])
+  @@map("alert_incident")
+}
+
+model AlertDelivery {
+  id          String               @id @default(cuid())
+  workspaceId String
+  incidentId  String
+  channel     AlertDeliveryChannel
+  status      AlertDeliveryStatus
+  recipient   String?
+  detail      String?
+  createdAt   DateTime             @default(now())
+  workspace   Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  incident    AlertIncident        @relation(fields: [workspaceId, incidentId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@index([workspaceId, incidentId, createdAt])
+  @@map("alert_delivery")
+}
+
+model BillingProfile {
+  id                  String    @id @default(cuid())
+  workspaceId         String    @unique
+  legalName           String
+  contactEmail        String
+  billingAddressLine1 String?
+  city                String?
+  state               String?
+  postalCode          String?
+  countryCode         String    @default("IN")
+  taxIdOptional       String?
+  updatedByUserId     String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  workspace           Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("workspace_billing_profile")
+}
+
+model Invoice {
+  id                     String               @id @default(cuid())
+  invoiceNumber          String               @unique
+  workspaceId            String
+  statementId            String?
+  planVersionId          String
+  pricingVersionId       String?
+  periodStart            DateTime
+  periodEnd              DateTime
+  currency               String               @default("INR")
+  subtotalMinor          Int                  @default(0)
+  adjustmentMinor        Int                  @default(0)
+  totalAmountMinor       Int                  @default(0)
+  status                 InvoiceStatus        @default(DRAFT)
+  isSandbox              Boolean              @default(true)
+  taxDisclaimer          String               @default("TEST — NOT A TAX INVOICE")
+  lineItemsSnapshot      Json                 @default("[]")
+  billingProfileSnapshot Json                 @default("{}")
+  issuedAt               DateTime?
+  dueAt                  DateTime?
+  paidAt                 DateTime?
+  voidedAt               DateTime?
+  idempotencyKey         String?              @unique
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
+  workspace              Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  ledgerEntries          BillingLedgerEntry[]
+  paymentSessions        PaymentSession[]
+
+  @@index([workspaceId, periodStart, status])
+  @@map("billing_invoice")
+}
+
+model BillingLedgerEntry {
+  id               String          @id @default(cuid())
+  workspaceId      String
+  invoiceId        String?
+  statementId      String?
+  adjustmentId     String?
+  paymentSessionId String?
+  entryType        LedgerEntryType
+  amountMinor      Int
+  currency         String          @default("INR")
+  description      String
+  idempotencyKey   String?         @unique
+  createdByUserId  String?
+  metadata         Json            @default("{}")
+  createdAt        DateTime        @default(now())
+  workspace        Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invoice          Invoice?        @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+
+  @@index([workspaceId, createdAt])
+  @@index([invoiceId])
+  @@map("billing_ledger_entry")
+}
+
+model PaymentSession {
+  id                String    @id @default(cuid())
+  workspaceId       String
+  invoiceId         String?
+  planVersionId     String?
+  provider          String
+  providerSessionId String    @unique
+  status            String
+  amountMinor       Int
+  currency          String    @default("INR")
+  checkoutUrl       String?
+  idempotencyKey    String?   @unique
+  metadata          Json      @default("{}")
+  expiresAt         DateTime?
+  completedAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  workspace         Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invoice           Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@map("payment_session")
+}
+
+model PaymentWebhookEvent {
+  id             String    @id @default(cuid())
+  provider       String
+  eventId        String
+  eventType      String
+  signatureValid Boolean
+  payloadHash    String
+  processedAt    DateTime?
+  status         String
+  errorSummary   String?
+  rawPayload     Json      @default("{}")
+  createdAt      DateTime  @default(now())
+
+  @@unique([provider, eventId])
+  @@index([createdAt])
+  @@map("payment_webhook_event")
+}
+
+model TelemetryWorkspaceConfig {
+  id                    String    @id @default(cuid())
+  workspaceId           String    @unique
+  samplingIntervalSec   Int       @default(60)
+  retentionHours        Int       @default(24)
+  maxSamplesPerResource Int       @default(1440)
+  maxLogBytes           Int       @default(10485760)
+  appIngestionEnabled   Boolean   @default(false)
+  lastCollectionAt      DateTime?
+  lastCollectionStatus  String?
+  lastCleanupAt         DateTime?
+  updatedAt             DateTime  @updatedAt
+  workspace             Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("telemetry_workspace_config")
+}
+
+model PlatformBackupPolicy {
+  id                String                    @id @default(cuid())
+  name              String                    @unique
+  targetType        String
+  destinationType   String                    @default("LOCAL_AUTHORIZED")
+  scheduleCron      String                    @default("0 2 * * *")
+  retentionCount    Int                       @default(7)
+  retentionDays     Int                       @default(30)
+  encryptionEnabled Boolean                   @default(true)
+  encryptionKeyId   String                    @default("local-backup-key-v1")
+  enabled           Boolean                   @default(true)
+  lastRunAt         DateTime?
+  lastSuccessAt     DateTime?
+  updatedByUserId   String?
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
+  executions        PlatformBackupExecution[]
+
+  @@map("platform_backup_policy")
+}
+
+model PlatformBackupExecution {
+  id                  String                @id @default(cuid())
+  policyId            String?
+  idempotencyKey      String                @unique
+  targetType          String
+  targetRef           String
+  destinationType     String                @default("LOCAL_AUTHORIZED")
+  destinationPath     String?
+  status              String                @default("PENDING")
+  sizeBytes           BigInt?
+  durationMs          Int?
+  checksumSha256      String?
+  manifestJson        Json                  @default("{}")
+  encrypted           Boolean               @default(false)
+  encryptionKeyId     String?
+  integrityStatus     String                @default("UNVERIFIED")
+  restoreEligible     Boolean               @default(false)
+  isProtected         Boolean               @default(false)
+  isDisposableFixture Boolean               @default(false)
+  failureReason       String?
+  startedAt           DateTime              @default(now())
+  completedAt         DateTime?
+  verifiedAt          DateTime?
+  expiresAt           DateTime?
+  createdByUserId     String?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  policy              PlatformBackupPolicy? @relation(fields: [policyId], references: [id], onDelete: SetNull)
+
+  @@index([targetType, createdAt])
+  @@index([status, createdAt])
+  @@map("platform_backup_execution")
+}
+
+model DisasterRecoveryRun {
+  id                 String    @id @default(cuid())
+  idempotencyKey     String    @unique
+  mode               String
+  status             String    @default("RUNNING")
+  currentStage       Int       @default(1)
+  stagesJson         Json      @default("[]")
+  rpoMeasuredSeconds Int?
+  rtoMeasuredMs      Int?
+  confirmedByUserId  String?
+  summary            String?
+  startedAt          DateTime  @default(now())
+  completedAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([createdAt])
+  @@map("disaster_recovery_run")
+}
+
+model PlatformOperationalAlert {
+  id                   String    @id @default(cuid())
+  dedupKey             String    @unique
+  alertType            String
+  severity             String    @default("WARNING")
+  serviceName          String
+  status               String    @default("OPEN")
+  title                String
+  description          String
+  occurrenceCount      Int       @default(1)
+  cooldownUntil        DateTime?
+  acknowledgedByUserId String?
+  acknowledgedAt       DateTime?
+  resolvedByUserId     String?
+  resolvedAt           DateTime?
+  metadata             Json      @default("{}")
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([status, severity, createdAt])
+  @@map("platform_operational_alert")
+}
+
+model PlatformIncident {
+  id                  String                   @id @default(cuid())
+  incidentNumber      String                   @unique
+  severity            String                   @default("MINOR")
+  affectedServices    String[]                 @default([])
+  status              String                   @default("INVESTIGATING")
+  title               String
+  internalSummary     String
+  customerSafeSummary String
+  isCustomerVisible   Boolean                  @default(false)
+  detectedAt          DateTime                 @default(now())
+  acknowledgedAt      DateTime?
+  resolvedAt          DateTime?
+  createdByUserId     String?
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
+  updates             PlatformIncidentUpdate[]
+
+  @@index([status, detectedAt])
+  @@map("platform_incident")
+}
+
+model PlatformIncidentUpdate {
+  id               String           @id @default(cuid())
+  incidentId       String
+  status           String
+  internalNote     String
+  customerSafeNote String
+  authorUserId     String?
+  createdAt        DateTime         @default(now())
+  incident         PlatformIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId, createdAt])
+  @@map("platform_incident_update")
+}
+
+model MaintenanceNotice {
+  id                  String   @id @default(cuid())
+  title               String
+  affectedServices    String[] @default([])
+  status              String   @default("SCHEDULED")
+  customerSafeMessage String
+  scheduledStart      DateTime
+  scheduledEnd        DateTime
+  createdByUserId     String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([scheduledStart])
+  @@map("platform_maintenance_notice")
+}
+
+model SupportTicket {
+  id                String                 @id @default(cuid())
+  ticketNumber      String                 @unique
+  workspaceId       String
+  createdByUserId   String
+  category          String
+  subject           String
+  description       String
+  relatedResourceId String?
+  status            String                 @default("OPEN")
+  resolvedAt        DateTime?
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  workspace         Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  messages          SupportTicketMessage[]
+
+  @@index([workspaceId, status, createdAt])
+  @@map("support_ticket")
+}
+
+model SupportTicketMessage {
+  id           String        @id @default(cuid())
+  ticketId     String
+  authorUserId String
+  authorRole   String
+  body         String
+  createdAt    DateTime      @default(now())
+  ticket       SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("support_ticket_message")
+}

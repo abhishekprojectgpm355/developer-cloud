@@ -1,0 +1,37 @@
+{
+  "sprint": "45",
+  "generatedAt": "2026-12-08T18:58:00Z",
+  "canonicalPageRoutes": [
+    { "route": "/workspaces/[workspace]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/databases/[database]/{overview,connection,tables,sql-editor,backups,metrics,settings}", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/storage/[bucket]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/applications/[resourceId]/[[...tab]]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/static-hosting/[resourceId]/[[...tab]]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/auth/[resourceId]/[[...tab]]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/queues/[resourceId]/[[...tab]]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/schedules/[resourceId]/[[...tab]]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/cache/[resourceId]/[[...tab]]", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "route": "/workspaces/[workspace]/projects/[project]/environments/[environment]/secrets/[resourceId]/[[...tab]]", "status": "IMPLEMENTED_AND_VERIFIED" }
+  ],
+  "canonicalApiEndpoints": [
+    { "method": "GET", "path": "/api/v1/platform/endpoints", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/overview", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/global-search", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/resources", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/resources/:resourceId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/databases/:databaseId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/storage/:bucketId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/applications/:resourceId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/static-hosting/:resourceId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/auth/:resourceId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/queues/:resourceId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/schedules/:resourceId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/cache/:resourceId", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "method": "GET", "path": "/api/v1/workspaces/:ws/projects/:proj/environments/:env/secrets/:secretId", "status": "IMPLEMENTED_AND_VERIFIED" }
+  ],
+  "legacyRouteMappings": "All /dashboard/* and /api/v1/workspaces/:ws/* routes remain operational without breaking SDK/CLI compatibility.",
+  "credentialTypes": ["BetterAuth Session", "DeveloperApiKey (SHA-256 hashed)", "SecretVersion (AES-256-GCM)", "Database Credentials", "AuthClient Secret", "Payment Webhook HMAC"],
+  "productionMockStatus": "All production-path mocks eliminated or guarded via PLATFORM_RELEASE_MODE === 'production' (see docs/PRODUCTION_MOCK_REGISTER.md)."
+}

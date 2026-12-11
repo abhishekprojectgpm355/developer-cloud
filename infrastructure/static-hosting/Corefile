@@ -1,0 +1,5 @@
+devcloud.test:53 {
+    file /etc/coredns/db.devcloud.test
+    reload 2s
+    errors
+}

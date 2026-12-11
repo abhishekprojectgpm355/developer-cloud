@@ -1,0 +1,23 @@
+{
+  "name": "@cloud/worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "@cloud/database": "workspace:*",
+    "@cloud/provisioning": "workspace:*",
+    "bullmq": "6.7.10",
+    "ioredis": "6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,14 @@
+$ORIGIN devcloud.test.
+$TTL 60
+@       IN SOA  ns1.devcloud.test. hostmaster.devcloud.test. (
+                2026120101 ; serial
+                3600       ; refresh
+                600        ; retry
+                86400      ; expire
+                60 )       ; minimum
+@       IN NS   ns1.devcloud.test.
+ns1     IN A    127.0.0.1
+@       IN A    127.0.0.1
+*       IN A    127.0.0.1
+apps    IN A    127.0.0.1
+*.apps  IN A    127.0.0.1

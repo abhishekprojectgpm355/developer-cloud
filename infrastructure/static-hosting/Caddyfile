@@ -1,0 +1,24 @@
+{
+  http_port 8088
+  https_port 8443
+  admin 127.0.0.1:2019
+  auto_https disable_redirects
+  local_certs
+}
+
+# Health check endpoint on loopback
+:8088 {
+  handle /__caddy_health {
+    respond "ok" 200
+  }
+  handle {
+    respond "Unknown static site host" 404
+  }
+}
+
+:8443 {
+  tls internal
+  respond "Unknown static site host" 404
+}
+
+import /etc/caddy/sites/*.caddy

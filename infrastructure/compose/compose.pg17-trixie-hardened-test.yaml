@@ -1,0 +1,85 @@
+name: developer-cloud-pg17-trixie-hardened-test
+
+services:
+  postgres:
+    image: postgres:17.12-trixie@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    pull_policy: never
+    container_name: developer-cloud-pg17-trixie-hardened-test-postgres-1
+    restart: "no"
+
+    environment:
+      POSTGRES_DB: developer_cloud
+      POSTGRES_USER: cloud_bootstrap
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password required}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256 --data-checksums"
+
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/postgresql.conf
+
+    ports:
+      - "127.0.0.1:55432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ../database/config/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+
+    tmpfs:
+      - /var/run/postgresql:rw,noexec,nosuid,size=64m
+      - /tmp:rw,noexec,nosuid,size=64m
+
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+
+    pids_limit: 100
+    mem_limit: 1g
+    cpus: 1.0
+    shm_size: 128mb
+    stop_grace_period: 60s
+
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - pg17_trixie_hardened_internal
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - PGPASSWORD="$$POSTGRES_PASSWORD" psql -X -w -h 127.0.0.1 -U cloud_bootstrap -d developer_cloud -Atqc "SELECT 1"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+    labels:
+      developer-cloud.purpose: pg17-trixie-hardening-validation
+      developer-cloud.run-id: ${TRIXIE_RUN_ID:?Run ID required}
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  pg17_trixie_hardened_internal:
+    name: developer-cloud-pg17-trixie-hardened-test_internal
+    driver: bridge
+    labels:
+      developer-cloud.purpose: pg17-trixie-hardening-validation
+
+volumes:
+  postgres_data:
+    name: developer-cloud-pg17-trixie-hardened-test_postgres_data
+    labels:
+      developer-cloud.purpose: pg17-trixie-hardening-validation

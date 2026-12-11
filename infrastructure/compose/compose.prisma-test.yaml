@@ -1,0 +1,33 @@
+services:
+  postgres:
+    restart: "no"
+
+    ports: !override
+      - "127.0.0.1:55432:5432"
+
+    networks: !override
+      - prisma_test_internal
+
+    environment:
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256 --data-checksums"
+
+    labels:
+      developer-cloud.purpose: prisma-integration-test
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - PGPASSWORD="$$POSTGRES_PASSWORD" psql -X -w -h 127.0.0.1 -U cloud_bootstrap -d developer_cloud -Atqc "SELECT 1"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+networks:
+  prisma_test_internal:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    labels:
+      developer-cloud.purpose: prisma-integration-test

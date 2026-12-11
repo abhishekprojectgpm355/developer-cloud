@@ -1,0 +1,30 @@
+{
+  "name": "@cloud/provisioning",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1181.0",
+    "@cloud/database": "workspace:*",
+    "pg": "8.23.1",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/yauzl": "3.4.0",
+    "typescript": "5.8.3"
+  }
+}

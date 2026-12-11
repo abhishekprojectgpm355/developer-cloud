@@ -1,0 +1,305 @@
+name: developer-cloud-prod
+
+networks:
+  edge_public:
+    driver: bridge
+  control_plane:
+    driver: bridge
+  data_services:
+    driver: bridge
+    internal: true
+  build_isolated:
+    driver: bridge
+    internal: true
+
+volumes:
+  pg_platform_data:
+  pg_customer_data:
+  valkey_data:
+  seaweedfs_data:
+  keycloak_pg_data:
+  static_sites_data:
+  registry_data:
+  traefik_acme:
+  prometheus_data:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-developer_cloud}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes:
+      - pg_platform_data:/var/lib/postgresql/data
+    networks:
+      - data_services
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-developer_cloud}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 1g
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  valkey:
+    image: valkey:8-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${VALKEY_PASSWORD:?required}", "--appendonly", "yes"]
+    volumes:
+      - valkey_data:/data
+    networks:
+      - data_services
+    healthcheck:
+      test: ["CMD", "valkey-cli", "-a", "${VALKEY_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  migrate:
+    profiles: ["migrate"]
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: migrate
+    environment:
+      PRISMA_MIGRATION_DATABASE_URL: ${PRISMA_MIGRATION_DATABASE_URL:?required}
+    networks:
+      - data_services
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: api
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      NODE_ENV: production
+      PLATFORM_RELEASE_MODE: production
+    networks:
+      - control_plane
+      - data_services
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    mem_limit: 768m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: worker
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      NODE_ENV: production
+    networks:
+      - control_plane
+      - data_services
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.web
+      target: web
+      args:
+        INTERNAL_API_ORIGIN: http://api:4000
+        KEYCLOAK_PUBLIC_URL: ${KEYCLOAK_PUBLIC_URL:-}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+      - /app/apps/web/.next/cache:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      INTERNAL_API_ORIGIN: http://api:4000
+    networks:
+      - edge_public
+      - control_plane
+    depends_on:
+      - api
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  registry:
+    image: registry:2@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+    restart: unless-stopped
+    environment:
+      REGISTRY_AUTH: htpasswd
+      REGISTRY_AUTH_HTPASSWD_REALM: Developer Cloud Private Registry
+      REGISTRY_AUTH_HTPASSWD_PATH: /auth/htpasswd
+      REGISTRY_STORAGE_DELETE_ENABLED: "true"
+    volumes:
+      - registry_data:/var/lib/registry
+      - ./secrets/registry.htpasswd:/auth/htpasswd:ro
+    networks:
+      - build_isolated
+      - control_plane
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  build-agent:
+    profiles: ["execution"]
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: build-agent
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      BUILD_AGENT_PORT: 4020
+      BUILD_AGENT_TOKEN: ${BUILD_AGENT_TOKEN:?required}
+      PRIVATE_REGISTRY_URL: http://registry:5000
+    networks:
+      - control_plane
+      - build_isolated
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  runtime-agent:
+    profiles: ["execution"]
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.services
+      target: runtime-agent
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      RUNTIME_AGENT_PORT: 4010
+      RUNTIME_AGENT_TOKEN: ${RUNTIME_AGENT_TOKEN:?required}
+      REQUIRE_GVISOR: ${REQUIRE_GVISOR:-true}
+      CONTAINER_RUNTIME: ${CONTAINER_RUNTIME:-runsc}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - control_plane
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  traefik:
+    image: traefik:v3.3
+    restart: unless-stopped
+    environment:
+      CONSOLE_DOMAIN: ${CONSOLE_DOMAIN:?required}
+      API_DOMAIN: ${API_DOMAIN:?required}
+    command:
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+      - --api.dashboard=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls.certresolver=letsencrypt
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:?required}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+      - --providers.file.filename=/etc/traefik/dynamic.yml
+      - --providers.file.watch=true
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../traefik/dynamic.prod.yml:/etc/traefik/dynamic.yml:ro
+      - traefik_acme:/letsencrypt
+    networks:
+      - edge_public
+      - control_plane
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  prometheus:
+    profiles: ["monitoring"]
+    image: prom/prometheus:v3.1.0
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=15d"
+    volumes:
+      - ../monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - control_plane
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"

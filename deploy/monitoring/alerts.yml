@@ -1,0 +1,31 @@
+groups:
+  - name: developer-cloud-critical
+    rules:
+      - alert: PlatformDatabaseDown
+        expr: devcloud_db_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Platform PostgreSQL unreachable from API"
+      - alert: PlatformValkeyDown
+        expr: devcloud_valkey_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Valkey unreachable from API"
+      - alert: StaleMeteringCollection
+        expr: (time() - devcloud_metering_last_run_timestamp_seconds) > 900 and devcloud_metering_last_run_timestamp_seconds > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Metering worker has not completed a sweep in >15 minutes"
+      - alert: ProvisioningFailuresDetected
+        expr: devcloud_operations_failed_total > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Failed provisioning operations present"

@@ -1,0 +1,37 @@
+
+{
+  "name": "developer-cloud",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=24.0.0 <25.0.0",
+    "pnpm": "10.11.0"
+  },
+  "scripts": {
+    "generate": "pnpm --filter @cloud/database-migrations generate",
+    "dev": "turbo dev",
+    "build": "pnpm --filter @cloud/database-migrations generate && turbo build",
+    "typecheck": "pnpm --filter @cloud/database-migrations generate && turbo typecheck"
+  },
+  "devDependencies": {
+    "turbo": "2.9.14",
+    "typescript": "5.8.3"
+  },
+  "pnpm": {
+  "overrides": {
+    "next@15.5.29>postcss": "8.5.23",
+    "next@15.5.29>sharp": "0.35.5",
+    "@nestjs/platform-express@11.1.18>multer": "2.5.0",
+    "@prisma/config@7.10.1>effect": "3.22.1",
+    "cross-spawn": ">=7.1.1"
+  },
+  "ignoredBuiltDependencies": [
+    "@nestjs/core"
+  ],
+  "onlyBuiltDependencies": [
+    "@prisma/engines",
+    "prisma"
+  ]
+}
+}

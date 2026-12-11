@@ -1,0 +1,519 @@
+
+name: developer-cloud
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:?PostgreSQL image required}
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: developer_cloud
+      POSTGRES_USER: cloud_bootstrap
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password required}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256"
+
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/postgresql.conf
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ../database/config/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+
+    networks:
+      - cloud_internal
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U cloud_bootstrap -d developer_cloud
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    mem_limit: 1g
+    cpus: 1.0
+    shm_size: 128mb
+    stop_grace_period: 60s
+
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  valkey:
+    image: ${VALKEY_IMAGE:?Valkey image required}
+    restart: unless-stopped
+
+    environment:
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD:?Password required}
+
+    command:
+      - valkey-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${VALKEY_PASSWORD:?Password required}
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - noeviction
+
+    ports:
+      - "127.0.0.1:6379:6379"
+
+    volumes:
+      - valkey_data:/data
+
+    networks:
+      - cloud_internal
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - VALKEYCLI_AUTH="$$VALKEY_PASSWORD" valkey-cli ping
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    mem_limit: 512m
+    cpus: 0.5
+    stop_grace_period: 30s
+
+    security_opt:
+      - no-new-privileges:true
+
+  seaweedfs-master:
+    image: ${SEAWEEDFS_IMAGE:?SeaweedFS image required}
+    restart: unless-stopped
+    command:
+      - master
+      - -ip=seaweedfs-master
+      - -ip.bind=0.0.0.0
+      - -port=9333
+      - -mdir=/data
+    volumes:
+      - seaweedfs_master_data:/data
+    networks:
+      - cloud_internal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9333/cluster/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    mem_limit: 256m
+    cpus: 0.25
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  seaweedfs-volume:
+    image: ${SEAWEEDFS_IMAGE:?SeaweedFS image required}
+    restart: unless-stopped
+    depends_on:
+      seaweedfs-master:
+        condition: service_healthy
+    command:
+      - volume
+      - -mserver=seaweedfs-master:9333
+      - -ip=seaweedfs-volume
+      - -ip.bind=0.0.0.0
+      - -port=8080
+      - -dir=/data
+      - -max=64
+    volumes:
+      - seaweedfs_volume_data:/data
+    networks:
+      - cloud_internal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    mem_limit: 512m
+    cpus: 0.5
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  seaweedfs-filer:
+    image: ${SEAWEEDFS_IMAGE:?SeaweedFS image required}
+    restart: unless-stopped
+    depends_on:
+      seaweedfs-master:
+        condition: service_healthy
+      seaweedfs-volume:
+        condition: service_healthy
+    command:
+      - filer
+      - -master=seaweedfs-master:9333
+      - -ip=seaweedfs-filer
+      - -ip.bind=0.0.0.0
+      - -port=8888
+    volumes:
+      - seaweedfs_filer_data:/data
+      - ../seaweedfs/filer.toml:/etc/seaweedfs/filer.toml:ro
+    networks:
+      - cloud_internal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8888/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    mem_limit: 384m
+    cpus: 0.5
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  seaweedfs-s3:
+    image: ${SEAWEEDFS_IMAGE:?SeaweedFS image required}
+    restart: unless-stopped
+    depends_on:
+      seaweedfs-filer:
+        condition: service_healthy
+    environment:
+      SEAWEEDFS_S3_ACCESS_KEY: ${SEAWEEDFS_S3_ACCESS_KEY:?S3 access key required}
+      SEAWEEDFS_S3_SECRET_KEY: ${SEAWEEDFS_S3_SECRET_KEY:?S3 secret key required}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        printf '{"identities":[{"name":"cloud_infra_admin","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","List","Tagging","Write"]}]}\n' "$$SEAWEEDFS_S3_ACCESS_KEY" "$$SEAWEEDFS_S3_SECRET_KEY" > /tmp/s3.json
+        exec /entrypoint.sh s3 -filer=seaweedfs-filer:8888 -ip.bind=0.0.0.0 -port=8333 -config=/tmp/s3.json
+    ports:
+      - "127.0.0.1:8333:8333"
+    networks:
+      - cloud_internal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8333/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    mem_limit: 256m
+    cpus: 0.5
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  customer-postgres:
+    image: ${CUSTOMER_POSTGRES_IMAGE:?Customer PostgreSQL image required}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: customer_admin
+      POSTGRES_USER: cust_bootstrap
+      POSTGRES_PASSWORD: ${CUSTOMER_POSTGRES_BOOTSTRAP_PASSWORD:?Bootstrap password required}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256 --data-checksums"
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/postgresql.conf
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - customer_postgres_data:/var/lib/postgresql/data
+      - ../customer-postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ../customer-postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+    networks:
+      - customer_db_internal
+      - apps_runtime_internal
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U cust_bootstrap -d customer_admin
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    mem_limit: 512m
+    cpus: 0.5
+    shm_size: 64mb
+    stop_grace_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  keycloak-postgres:
+    image: ${KEYCLOAK_POSTGRES_IMAGE:?Keycloak PostgreSQL image required}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: kc_db_user
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Keycloak DB password required}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256 --data-checksums"
+    volumes:
+      - keycloak_postgres_data:/var/lib/postgresql/data
+    networks:
+      - keycloak_internal
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U kc_db_user -d keycloak
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    mem_limit: 384m
+    cpus: 0.5
+    shm_size: 64mb
+    stop_grace_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  keycloak:
+    image: ${KEYCLOAK_IMAGE:?Keycloak image required}
+    restart: unless-stopped
+    depends_on:
+      keycloak-postgres:
+        condition: service_healthy
+    command:
+      - start-dev
+      - --http-port=8080
+      - --health-enabled=true
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-postgres:5432/keycloak
+      KC_DB_USERNAME: kc_db_user
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Keycloak DB password required}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:?Keycloak admin user required}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Keycloak admin password required}
+      JAVA_OPTS_APPEND: "-Xms128m -Xmx448m"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ../../infrastructure/keycloak/themes/devcloud-login:/opt/keycloak/themes/devcloud-login:ro
+    networks:
+      - keycloak_internal
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && cat <&3 | grep -q '200'"
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 45s
+    mem_limit: 768m
+    cpus: 1.0
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: ${CADDY_IMAGE:?Caddy image required}
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        caddy start --config /etc/caddy/Caddyfile --adapter caddyfile
+        LAST_HASH=""
+        while true; do
+          CUR_HASH="$$(sha256sum /etc/caddy/sites/*.caddy /etc/caddy/reload.seq 2>/dev/null | sha256sum | awk '{print $$1}')"
+          if [ "$$CUR_HASH" != "$$LAST_HASH" ]; then
+            if [ -n "$$LAST_HASH" ]; then
+              caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 || true
+            fi
+            LAST_HASH="$$CUR_HASH"
+          fi
+          sleep 2
+        done
+    ports:
+      - "127.0.0.1:8088:8088"
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - ../../.data/static-hosting/published:/srv/sites:ro
+      - ../../.data/static-hosting/caddy-config/sites:/etc/caddy/sites:ro
+      - ../../.data/static-hosting/caddy-config/reload.seq:/etc/caddy/reload.seq:ro
+      - ../static-hosting/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - static_hosting_internal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8088/__caddy_health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    mem_limit: 128m
+    cpus: 0.25
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  coredns:
+    image: ${COREDNS_IMAGE:?CoreDNS image required}
+    restart: unless-stopped
+    command: ["-conf", "/etc/coredns/Corefile"]
+    ports:
+      - "127.0.0.1:${STATIC_HOSTING_DNS_PORT:-15353}:53/udp"
+      - "127.0.0.1:${STATIC_HOSTING_DNS_PORT:-15353}:53/tcp"
+    volumes:
+      - ../static-hosting/Corefile:/etc/coredns/Corefile:ro
+      - ../../.data/static-hosting/dns/db.devcloud.test:/etc/coredns/db.devcloud.test:ro
+    networks:
+      - static_hosting_internal
+    mem_limit: 64m
+    cpus: 0.1
+    stop_grace_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  traefik:
+    image: ${TRAEFIK_IMAGE:?Traefik image required}
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        mkdir -p /tmp/traefik-active
+        cat <<'EOF' > /tmp/traefik-active/service-gateway.yml
+        http:
+          routers:
+            devcloud-service-gateway:
+              rule: "Host(`services.devcloud.internal`) || Host(`traefik`)"
+              entryPoints:
+                - web
+              service: devcloud-service-gateway
+          services:
+            devcloud-service-gateway:
+              loadBalancer:
+                servers:
+                  - url: "http://host.docker.internal:4005"
+        EOF
+        if [ -f /etc/traefik/dynamic/routes.json ]; then
+          cp /etc/traefik/dynamic/routes.json /tmp/traefik-active/routes.yml
+        fi
+        LAST_HASH="$$(sha256sum /etc/traefik/dynamic/routes.json 2>/dev/null | awk '{print $$1}')"
+        (
+          while true; do
+            sleep 1
+            CUR_HASH="$$(sha256sum /etc/traefik/dynamic/routes.json 2>/dev/null | awk '{print $$1}')"
+            if [ -n "$$CUR_HASH" ] && [ "$$CUR_HASH" != "$$LAST_HASH" ]; then
+              cp /etc/traefik/dynamic/routes.json /tmp/traefik-active/routes.yml.tmp && mv /tmp/traefik-active/routes.yml.tmp /tmp/traefik-active/routes.yml
+              LAST_HASH="$$CUR_HASH"
+            fi
+          done
+        ) &
+        exec traefik \
+          --global.checkNewVersion=false \
+          --global.sendAnonymousUsage=false \
+          --api.dashboard=false \
+          --api.insecure=false \
+          --ping=true \
+          --ping.entryPoint=web \
+          --entryPoints.web.address=:8090 \
+          --entryPoints.websecure.address=:8444 \
+          --entryPoints.websecure.http.tls=true \
+          --providers.file.directory=/tmp/traefik-active \
+          --providers.file.watch=true \
+          --log.level=INFO
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${CONTAINER_HOSTING_HTTP_PORT:-8090}:8090"
+      - "127.0.0.1:${CONTAINER_HOSTING_HTTPS_PORT:-8444}:8444"
+    volumes:
+      - ../../.data/container-hosting/traefik-dynamic:/etc/traefik/dynamic:ro
+    networks:
+      - apps_ingress
+      - apps_runtime_internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    mem_limit: 128m
+    cpus: 0.2
+    stop_grace_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  cloud_internal:
+    driver: bridge
+  customer_db_internal:
+    driver: bridge
+  keycloak_internal:
+    driver: bridge
+  static_hosting_internal:
+    driver: bridge
+  apps_ingress:
+    driver: bridge
+  apps_runtime_internal:
+    driver: bridge
+    internal: true
+
+volumes:
+  postgres_data:
+  valkey_data:
+  seaweedfs_master_data:
+  seaweedfs_volume_data:
+  seaweedfs_filer_data:
+  customer_postgres_data:
+  keycloak_postgres_data:
+  caddy_data:
+  caddy_config:

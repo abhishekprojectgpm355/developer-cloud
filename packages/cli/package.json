@@ -1,0 +1,20 @@
+{
+  "name": "@cloud/cli",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "devcloud": "dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "@cloud/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.8.3"
+  }
+}

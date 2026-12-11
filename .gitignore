@@ -1,0 +1,57 @@
+
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+packages/database/src/generated/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Database backups
+infrastructure/backups/*
+!infrastructure/backups/.gitkeep
+*.dump
+*.backup
+
+# Private keys
+*.pem
+*.key
+
+# Temporary backups
+*.bak
+/.playwright-mcp/
+/.tmp-build-agent/
+/.tmp-builds/
+/.tmp-multipart/
+/.data/
+/.backups/
+/logs/
+
+# Logs
+*.log
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Security tooling, caches, and raw scan outputs
+/infrastructure/security/tools/
+/infrastructure/security/cache/
+/infrastructure/security/reports/
+
+!.env.example
+
+# Production service credentials
+/deploy/production/secrets/
+*.htpasswd
+*.p12
+*.pfx
+!deploy/production/.env.production.example

@@ -1,0 +1,8 @@
+{
+  admin off
+  auto_https off
+}
+
+:8088 {
+  import /srv/static-hosting/caddy-config/sites/*.caddy
+}

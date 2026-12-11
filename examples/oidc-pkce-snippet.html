@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Developer Cloud OIDC PKCE Example</title>
+</head>
+<body>
+  <h1>Keycloak OIDC PKCE Browser Example</h1>
+  <button id="login">Sign in with Developer Cloud Auth</button>
+  <pre id="output"></pre>
+  <script>
+    // Replace with values from your Application Authentication instance in Developer Cloud:
+    const ISSUER = 'http://localhost:8080/realms/your-realm';
+    const CLIENT_ID = 'your-client-id';
+    const REDIRECT_URI = window.location.origin + window.location.pathname;
+
+    function base64UrlEncode(buffer) {
+      return btoa(String.fromCharCode(...new Uint8Array(buffer)))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    document.getElementById('login').addEventListener('click', async () => {
+      const verifierBytes = crypto.getRandomValues(new Uint8Array(32));
+      const verifier = base64UrlEncode(verifierBytes);
+      sessionStorage.setItem('pkce_verifier', verifier);
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+      const challenge = base64UrlEncode(digest);
+
+      const url = new URL(ISSUER + '/protocol/openid-connect/auth');
+      url.searchParams.set('client_id', CLIENT_ID);
+      url.searchParams.set('redirect_uri', REDIRECT_URI);
+      url.searchParams.set('response_type', 'code');
+      url.searchParams.set('scope', 'openid profile email');
+      url.searchParams.set('code_challenge', challenge);
+      url.searchParams.set('code_challenge_method', 'S256');
+      window.location.href = url.toString();
+    });
+
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const verifier = sessionStorage.getItem('pkce_verifier');
+      if (!code || !verifier) return;
+
+      const res = await fetch(ISSUER + '/protocol/openid-connect/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          grant_type: 'authorization_code',
+          client_id: CLIENT_ID,
+          code,
+          redirect_uri: REDIRECT_URI,
+          code_verifier: verifier,
+        }),
+      });
+      document.getElementById('output').textContent = JSON.stringify(await res.json(), null, 2);
+    })();
+  </script>
+</body>
+</html>

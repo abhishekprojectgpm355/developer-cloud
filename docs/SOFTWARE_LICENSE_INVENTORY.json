@@ -1,0 +1,3705 @@
+{
+  "generatedAt": "2026-12-07T17:43:10.503Z",
+  "developerCloudCount": 356,
+  "studentHubCount": 0,
+  "totalResolvedInstances": 356,
+  "reconciledCountSum": 356,
+  "countsByLicense": [
+    [
+      "MIT",
+      259
+    ],
+    [
+      "Apache-2.0",
+      51
+    ],
+    [
+      "ISC",
+      29
+    ],
+    [
+      "BSD-3-Clause",
+      5
+    ],
+    [
+      "MPL-2.0",
+      2
+    ],
+    [
+      "Unlicense",
+      2
+    ],
+    [
+      "0BSD",
+      2
+    ],
+    [
+      "Apache-2.0 AND LGPL-3.0-or-later",
+      1
+    ],
+    [
+      "MIT and ISC",
+      1
+    ],
+    [
+      "CC-BY-4.0",
+      1
+    ],
+    [
+      "BSD-2-Clause",
+      1
+    ],
+    [
+      "EPL-2.0",
+      1
+    ],
+    [
+      "BlueOak-1.0.0",
+      1
+    ]
+  ],
+  "specialAndConditionalPackages": [
+    {
+      "project": "developer-cloud",
+      "name": "@img/sharp-win32-x64",
+      "version": "0.35.5",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/lovell/sharp.git",
+      "platformSpecific": true,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "caniuse-lite",
+      "version": "1.0.30001828",
+      "license": "CC-BY-4.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "browserslist/caniuse-lite",
+      "platformSpecific": false,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "elkjs",
+      "version": "0.11.1",
+      "license": "EPL-2.0",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "https://github.com/kieler/elkjs.git",
+      "platformSpecific": false,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "license": "BlueOak-1.0.0",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "https://github.com/isaacs/node-graceful-fs",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/parcel-bundler/lightningcss.git",
+      "platformSpecific": false,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/parcel-bundler/lightningcss.git",
+      "platformSpecific": true,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postgres",
+      "version": "3.4.7",
+      "license": "Unlicense",
+      "licenseFile": null,
+      "upstreamSource": "porsager/postgres",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "robust-predicates",
+      "version": "3.0.3",
+      "license": "Unlicense",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/mourner/robust-predicates.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    }
+  ],
+  "packages": [
+    {
+      "project": "developer-cloud",
+      "name": "@alloc/quick-lru",
+      "version": "5.3.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "https://github.com/aleclarson/quick-lru",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/checksums",
+      "version": "3.1002.7",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/client-s3",
+      "version": "3.1181.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/core",
+      "version": "3.981.2",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/credential-provider-env",
+      "version": "3.972.86",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/credential-provider-http",
+      "version": "3.972.88",
+      "license": "Apache-2.0",
+      "licenseFile": null,
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/credential-provider-ini",
+      "version": "3.973.32",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/credential-provider-login",
+      "version": "3.972.94",
+      "license": "Apache-2.0",
+      "licenseFile": null,
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/credential-provider-node",
+      "version": "3.972.99",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/credential-provider-process",
+      "version": "3.972.86",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/credential-provider-sso",
+      "version": "3.973.30",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/credential-provider-web-identity",
+      "version": "3.972.92",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/middleware-sdk-s3",
+      "version": "3.972.92",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/nested-clients",
+      "version": "3.998.5",
+      "license": "Apache-2.0",
+      "licenseFile": null,
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/signature-v4-multi-region",
+      "version": "3.996.52",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/token-providers",
+      "version": "3.1177.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/types",
+      "version": "3.975.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws-sdk/xml-builder",
+      "version": "3.972.43",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/aws/aws-sdk-js-v3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@aws/lambda-invoke-store",
+      "version": "0.3.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/awslabs/aws-lambda-invoke-store.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-auth/core",
+      "version": "1.7.29",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/better-auth/better-auth.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-auth/drizzle-adapter",
+      "version": "1.7.29",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/better-auth/better-auth.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-auth/kysely-adapter",
+      "version": "1.7.29",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/better-auth/better-auth.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-auth/memory-adapter",
+      "version": "1.7.29",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/better-auth/better-auth.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-auth/mongo-adapter",
+      "version": "1.7.29",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/better-auth/better-auth.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-auth/prisma-adapter",
+      "version": "1.7.29",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/better-auth/better-auth.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-auth/telemetry",
+      "version": "1.7.29",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/better-auth/better-auth.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-auth/utils",
+      "version": "0.5.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/better-auth/utils.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@better-fetch/fetch",
+      "version": "1.3.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/better-auth/better-fetch.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@borewit/text-codec",
+      "version": "0.2.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "git+https://github.com/Borewit/text-codec.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@electric-sql/pglite",
+      "version": "0.4.3",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/electric-sql/pglite",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@electric-sql/pglite-socket",
+      "version": "0.1.3",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/electric-sql/pglite",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@electric-sql/pglite-tools",
+      "version": "0.3.3",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/electric-sql/pglite",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@esbuild/win32-x64",
+      "version": "0.25.12",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "git+https://github.com/evanw/esbuild.git",
+      "platformSpecific": true,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@img/colour",
+      "version": "1.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/lovell/colour.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@img/sharp-win32-x64",
+      "version": "0.35.5",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/lovell/sharp.git",
+      "platformSpecific": true,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@ioredis/commands",
+      "version": "2.4.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ioredis/commands.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/jridgewell/sourcemaps.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/jridgewell/sourcemaps.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/jridgewell/resolve-uri",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/jridgewell/sourcemaps.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/jridgewell/sourcemaps.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@lukeed/csprng",
+      "version": "1.1.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "lukeed/csprng",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@msgpackr-extract/msgpackr-extract-win32-x64",
+      "version": "3.0.7",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "http://github.com/kriszyp/msgpackr-extract",
+      "platformSpecific": true,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@nestjs/common",
+      "version": "11.1.18",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/nestjs/nest.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@nestjs/core",
+      "version": "11.1.18",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/nestjs/nest.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@nestjs/platform-express",
+      "version": "11.1.18",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/nestjs/nest.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@next/env",
+      "version": "15.5.29",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "https://github.com/vercel/next.js",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@next/swc-win32-x64-msvc",
+      "version": "15.5.29",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "https://github.com/vercel/next.js",
+      "platformSpecific": true,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@noble/ciphers",
+      "version": "2.4.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/paulmillr/noble-ciphers.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@noble/hashes",
+      "version": "2.4.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/paulmillr/noble-hashes.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@nuxt/opencollective",
+      "version": "0.4.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "nuxt-contrib/opencollective",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/adapter-pg",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/client",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/client-runtime-utils",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/config",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/debug",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/debug",
+      "version": "7.2.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/prisma.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/dev",
+      "version": "0.24.17",
+      "license": "ISC",
+      "licenseFile": null,
+      "upstreamSource": null,
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/driver-adapter-utils",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/engines",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/engines-version",
+      "version": "8.1.0-1.d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/engines-wrapper.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/fetch-engine",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/get-platform",
+      "version": "7.2.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/prisma.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/get-platform",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/query-plan-executor",
+      "version": "7.2.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/prisma.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/streams-local",
+      "version": "0.1.11",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/prisma/streams.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@prisma/studio-core",
+      "version": "0.33.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/studio",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@radix-ui/primitive",
+      "version": "1.1.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/radix-ui/primitives.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@radix-ui/react-compose-refs",
+      "version": "1.1.2",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "git+https://github.com/radix-ui/primitives.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@radix-ui/react-primitive",
+      "version": "2.1.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/radix-ui/primitives.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@radix-ui/react-slot",
+      "version": "1.2.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/radix-ui/primitives.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@radix-ui/react-toggle",
+      "version": "1.1.10",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/radix-ui/primitives.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@radix-ui/react-use-controllable-state",
+      "version": "1.2.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/radix-ui/primitives.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@radix-ui/react-use-effect-event",
+      "version": "0.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/radix-ui/primitives.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@radix-ui/react-use-layout-effect",
+      "version": "1.1.1",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "git+https://github.com/radix-ui/primitives.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@smithy/core",
+      "version": "3.41.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/smithy-lang/smithy-typescript.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@smithy/credential-provider-imds",
+      "version": "4.5.2",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/smithy-lang/smithy-typescript.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@smithy/fetch-http-handler",
+      "version": "5.8.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/smithy-lang/smithy-typescript.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@smithy/node-http-handler",
+      "version": "4.14.2",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/smithy-lang/smithy-typescript.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@smithy/signature-v4",
+      "version": "5.7.5",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/smithy-lang/smithy-typescript.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@smithy/types",
+      "version": "4.20.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/smithy-lang/smithy-typescript.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@standard-schema/spec",
+      "version": "1.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/standard-schema/standard-schema",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@swc/helpers",
+      "version": "0.5.15",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/swc-project/swc.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@tailwindcss/node",
+      "version": "4.3.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/tailwindlabs/tailwindcss.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@tailwindcss/oxide",
+      "version": "4.3.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/tailwindlabs/tailwindcss.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "git+https://github.com/tailwindlabs/tailwindcss.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@tailwindcss/oxide-win32-x64-msvc",
+      "version": "4.3.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/tailwindlabs/tailwindcss.git",
+      "platformSpecific": true,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@tailwindcss/postcss",
+      "version": "4.3.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/tailwindlabs/tailwindcss.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@tokenizer/inflate",
+      "version": "0.4.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/Borewit/tokenizer-inflate.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@tokenizer/token",
+      "version": "0.3.0",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "https://github.com/Borewit/tokenizer-token.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@turbo/windows-64",
+      "version": "2.9.14",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/vercel/turborepo",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-array",
+      "version": "3.0.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-color",
+      "version": "3.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-delaunay",
+      "version": "6.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-format",
+      "version": "3.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-geo",
+      "version": "3.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-interpolate",
+      "version": "3.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-path",
+      "version": "3.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-scale",
+      "version": "4.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-shape",
+      "version": "3.1.7",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-time",
+      "version": "3.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/d3-time-format",
+      "version": "2.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://www.github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/geojson",
+      "version": "7946.0.16",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/lodash",
+      "version": "4.17.28",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/node",
+      "version": "24.19.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/pg",
+      "version": "8.23.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/react",
+      "version": "19.1.6",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/react-dom",
+      "version": "19.1.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@types/yauzl",
+      "version": "3.4.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/curve",
+      "version": "4.0.1-alpha.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/airbnb/visx",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/event",
+      "version": "4.0.1-alpha.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/airbnb/visx.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/grid",
+      "version": "4.0.1-alpha.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/airbnb/visx.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/group",
+      "version": "4.0.1-alpha.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/airbnb/visx.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/point",
+      "version": "4.0.1-alpha.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/airbnb/visx",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/responsive",
+      "version": "4.0.1-alpha.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/airbnb/visx.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/scale",
+      "version": "4.0.1-alpha.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/airbnb/visx.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/shape",
+      "version": "4.0.1-alpha.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/airbnb/visx",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "@visx/vendor",
+      "version": "4.0.0-alpha.0",
+      "license": "MIT and ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/airbnb/visx",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "accepts",
+      "version": "2.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/accepts",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "ajv",
+      "version": "8.20.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "ajv-validator/ajv",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "append-field",
+      "version": "1.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "http://github.com/LinusU/node-append-field.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "aws-ssl-profiles",
+      "version": "1.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/mysqljs/aws-ssl-profiles",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "better-auth",
+      "version": "1.7.29",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/better-auth/better-auth.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "better-call",
+      "version": "1.4.6",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/better-auth/better-call.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "better-result",
+      "version": "2.10.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/dmmulroy/better-result.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "body-parser",
+      "version": "2.4.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "expressjs/body-parser",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "bowser",
+      "version": "2.15.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/bowser-js/bowser.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "bullmq",
+      "version": "6.7.10",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/taskforcesh/bullmq.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "busboy",
+      "version": "1.6.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "http://github.com/mscdex/busboy.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "bytes",
+      "version": "3.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "visionmedia/bytes.js",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "c12",
+      "version": "3.3.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/c12",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/call-bind-apply-helpers.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "call-bound",
+      "version": "1.0.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/call-bound.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "caniuse-lite",
+      "version": "1.0.30001828",
+      "license": "CC-BY-4.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "browserslist/caniuse-lite",
+      "platformSpecific": false,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "chokidar",
+      "version": "5.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/paulmillr/chokidar.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "classnames",
+      "version": "2.5.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/JedWatson/classnames.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "client-only",
+      "version": "0.0.1",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": null,
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "clsx",
+      "version": "2.1.1",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "lukeed/clsx",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "confbox",
+      "version": "0.2.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/confbox",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "confbox",
+      "version": "0.3.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/confbox",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "consola",
+      "version": "3.4.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/consola",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "content-disposition",
+      "version": "1.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/content-disposition",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "content-type",
+      "version": "2.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/content-type",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "content-type",
+      "version": "1.0.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/content-type",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "cookie",
+      "version": "0.7.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/cookie",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "cookie-signature",
+      "version": "1.2.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/visionmedia/node-cookie-signature.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "cors",
+      "version": "2.8.6",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "expressjs/cors",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "cron-parser",
+      "version": "5.10.6",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/harrisiirak/cron-parser.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "cross-spawn",
+      "version": "8.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/moxystudio/node-cross-spawn.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "csstype",
+      "version": "3.2.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/frenic/csstype",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-array",
+      "version": "3.2.4",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-array.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-array",
+      "version": "3.2.1",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-array.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-color",
+      "version": "3.1.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-color.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-delaunay",
+      "version": "6.0.2",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-delaunay.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-format",
+      "version": "3.1.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-format.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-geo",
+      "version": "3.1.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-geo.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-interpolate",
+      "version": "3.0.1",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-interpolate.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-path",
+      "version": "3.1.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-path.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-path",
+      "version": "3.1.1",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-path.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-scale",
+      "version": "4.0.2",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-scale.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-shape",
+      "version": "3.2.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-shape.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-time",
+      "version": "3.1.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-time.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "d3-time-format",
+      "version": "4.1.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/d3/d3-time-format.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/debug-js/debug.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "deepmerge-ts",
+      "version": "8.0.2",
+      "license": "BSD-3-Clause",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/RebeccaStevens/deepmerge-ts.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "defu",
+      "version": "6.1.7",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/defu",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "delaunator",
+      "version": "5.1.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/mapbox/delaunator.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "denque",
+      "version": "2.1.0",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/invertase/denque.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "depd",
+      "version": "2.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "dougwilson/nodejs-depd",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "destr",
+      "version": "2.0.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/destr",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/lovell/detect-libc.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "dotenv",
+      "version": "17.4.2",
+      "license": "BSD-2-Clause",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/motdotla/dotenv.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/es-shims/dunder-proto.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "ee-first",
+      "version": "1.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jonathanong/ee-first",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "effect",
+      "version": "3.22.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/Effect-TS/effect.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "elkjs",
+      "version": "0.11.1",
+      "license": "EPL-2.0",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "https://github.com/kieler/elkjs.git",
+      "platformSpecific": false,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "empathic",
+      "version": "2.0.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "lukeed/empathic",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "encodeurl",
+      "version": "2.0.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "pillarjs/encodeurl",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "enhanced-resolve",
+      "version": "5.27.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/webpack/enhanced-resolve.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "env-paths",
+      "version": "3.0.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "sindresorhus/env-paths",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/es-define-property.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "es-errors",
+      "version": "1.3.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/es-errors.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/es-object-atoms.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "esbuild",
+      "version": "0.25.12",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "git+https://github.com/evanw/esbuild.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "escape-html",
+      "version": "1.0.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "component/escape-html",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "etag",
+      "version": "1.8.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/etag",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "express",
+      "version": "5.2.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "expressjs/express",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "exsolve",
+      "version": "1.2.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/exsolve",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "fast-check",
+      "version": "3.23.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/dubzzz/fast-check.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "fast-decode-uri-component",
+      "version": "1.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/delvedor/fast-decode-uri-component.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/epoberezkin/fast-deep-equal.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "fast-querystring",
+      "version": "1.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/anonrig/fast-querystring.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "fast-safe-stringify",
+      "version": "2.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/davidmarkclements/fast-safe-stringify.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "license": "BSD-3-Clause",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/fastify/fast-uri.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "file-type",
+      "version": "21.3.4",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "sindresorhus/file-type",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "finalhandler",
+      "version": "2.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "pillarjs/finalhandler",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "find-my-way",
+      "version": "9.7.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/delvedor/find-my-way.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "foreground-child",
+      "version": "3.3.1",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/tapjs/foreground-child.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "forwarded",
+      "version": "0.2.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/forwarded",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "fresh",
+      "version": "2.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/fresh",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "function-bind",
+      "version": "1.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/Raynos/function-bind.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "generate-function",
+      "version": "2.3.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/mafintosh/generate-function",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/get-intrinsic.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "get-port-please",
+      "version": "3.2.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/get-port-please",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "get-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/get-proto.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "get-tsconfig",
+      "version": "4.14.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "privatenumber/get-tsconfig",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "giget",
+      "version": "3.3.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/giget",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "gopd",
+      "version": "1.2.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/gopd.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "license": "BlueOak-1.0.0",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "https://github.com/isaacs/node-graceful-fs",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "grammex",
+      "version": "3.1.13",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "github:fabiospampinato/grammex",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "graphmatch",
+      "version": "1.1.1",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "github:fabiospampinato/graphmatch",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/inspect-js/has-symbols.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "hasown",
+      "version": "2.0.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/inspect-js/hasOwn.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "http-errors",
+      "version": "2.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/http-errors",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "iconv-lite",
+      "version": "0.7.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/pillarjs/iconv-lite.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "ieee754",
+      "version": "1.2.1",
+      "license": "BSD-3-Clause",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/feross/ieee754.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "inherits",
+      "version": "2.0.4",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/isaacs/inherits",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "internmap",
+      "version": "2.0.3",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/mbostock/internmap.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "ioredis",
+      "version": "6.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/redis/ioredis.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "ipaddr.js",
+      "version": "1.9.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/whitequark/ipaddr.js",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "is-promise",
+      "version": "4.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/then/is-promise.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "is-property",
+      "version": "1.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/mikolalysenko/is-property.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "iterare",
+      "version": "1.2.1",
+      "license": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "https://github.com/felixfbecker/iterare",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "jiti",
+      "version": "2.7.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/jiti",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "jose",
+      "version": "6.2.19",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "panva/jose",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/epoberezkin/json-schema-traverse.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "kysely",
+      "version": "0.29.9",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/kysely-org/kysely.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/parcel-bundler/lightningcss.git",
+      "platformSpecific": false,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/parcel-bundler/lightningcss.git",
+      "platformSpecific": true,
+      "approvalStatus": "CONDITIONAL_NOTICE_REQUIRED"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "load-esm",
+      "version": "1.0.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "git+https://github.com/Borewit/load-esm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "lodash",
+      "version": "4.18.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "lodash/lodash",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "long",
+      "version": "5.3.2",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/dcodeIO/long.js.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "lru.min",
+      "version": "1.1.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/wellwelwel/lru.min.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "lucide-react",
+      "version": "1.84.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/lucide-icons/lucide.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "luxon",
+      "version": "3.7.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "https://github.com/moment/luxon",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "magic-string",
+      "version": "1.4.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/Rich-Harris/magic-string.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/es-shims/math-intrinsics.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "media-typer",
+      "version": "0.3.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/media-typer",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "media-typer",
+      "version": "1.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/media-typer",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "merge-descriptors",
+      "version": "2.0.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "sindresorhus/merge-descriptors",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "mime-db",
+      "version": "1.52.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/mime-db",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "mime-db",
+      "version": "1.54.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/mime-db",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "mime-types",
+      "version": "3.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/mime-types",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "mime-types",
+      "version": "2.1.35",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/mime-types",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "licenseFile": "license.md",
+      "upstreamSource": "vercel/ms",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "msgpackr",
+      "version": "2.1.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "http://github.com/kriszyp/msgpackr",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "msgpackr-extract",
+      "version": "3.0.7",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "http://github.com/kriszyp/msgpackr-extract",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "multer",
+      "version": "2.5.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/expressjs/multer.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "mysql2",
+      "version": "3.24.4",
+      "license": "MIT",
+      "licenseFile": "License",
+      "upstreamSource": "git+https://github.com/sidorares/node-mysql2.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "named-placeholders",
+      "version": "1.1.6",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/mysqljs/named-placeholders",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "nanoid",
+      "version": "3.3.20",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "ai/nanoid",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "nanostores",
+      "version": "1.5.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "nanostores/nanostores",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "negotiator",
+      "version": "1.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/negotiator",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "next",
+      "version": "15.5.29",
+      "license": "MIT",
+      "licenseFile": "license.md",
+      "upstreamSource": "vercel/next.js",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "node-abort-controller",
+      "version": "3.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/southpolesteve/node-abort-controller.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "node-gyp-build-optional-packages",
+      "version": "5.2.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prebuild/node-gyp-build.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "object-assign",
+      "version": "4.1.1",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "sindresorhus/object-assign",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "object-inspect",
+      "version": "1.14.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "ssh://github.com/inspect-js/object-inspect.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "ohash",
+      "version": "2.0.12",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/ohash",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "on-finished",
+      "version": "2.4.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/on-finished",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "once",
+      "version": "1.4.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/isaacs/once",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "parseurl",
+      "version": "1.3.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "pillarjs/parseurl",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "path-key",
+      "version": "4.0.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "sindresorhus/path-key",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "path-to-regexp",
+      "version": "8.4.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/pillarjs/path-to-regexp.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pathe",
+      "version": "2.0.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/pathe",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pend",
+      "version": "1.2.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/andrewrk/node-pend.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "perfect-debounce",
+      "version": "2.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/perfect-debounce",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pg",
+      "version": "8.23.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/brianc/node-postgres.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pg-cloudflare",
+      "version": "1.4.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/brianc/node-postgres.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pg-connection-string",
+      "version": "2.14.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/brianc/node-postgres.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pg-int8",
+      "version": "1.0.1",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/charmander/pg-int8",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pg-pool",
+      "version": "3.14.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/brianc/node-postgres.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pg-protocol",
+      "version": "1.16.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/brianc/node-postgres.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pg-types",
+      "version": "2.2.0",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "git://github.com/brianc/node-pg-types.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pgpass",
+      "version": "1.0.5",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "https://github.com/hoegaarden/pgpass.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "alexeyraspopov/picocolors",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pkg-types",
+      "version": "2.4.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/pkg-types",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postcss",
+      "version": "8.5.34",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "postcss/postcss",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postcss",
+      "version": "8.5.23",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "postcss/postcss",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postgres",
+      "version": "3.4.7",
+      "license": "Unlicense",
+      "licenseFile": null,
+      "upstreamSource": "porsager/postgres",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postgres-array",
+      "version": "3.0.4",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "bendrucker/postgres-array",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postgres-array",
+      "version": "2.0.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "bendrucker/postgres-array",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postgres-bytea",
+      "version": "1.0.1",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "bendrucker/postgres-bytea",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postgres-date",
+      "version": "1.0.7",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "bendrucker/postgres-date",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "postgres-interval",
+      "version": "1.2.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "bendrucker/postgres-interval",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "prisma",
+      "version": "7.10.1",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/prisma/orm.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "proper-lockfile",
+      "version": "4.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git@github.com:moxystudio/node-proper-lockfile.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "proxy-addr",
+      "version": "2.0.8",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/proxy-addr",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "pure-rand",
+      "version": "6.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/dubzzz/pure-rand.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "qs",
+      "version": "6.17.1",
+      "license": "BSD-3-Clause",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "https://github.com/ljharb/qs.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "range-parser",
+      "version": "1.3.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/range-parser",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "raw-body",
+      "version": "3.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "stream-utils/raw-body",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "rc9",
+      "version": "3.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "unjs/rc9",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "react",
+      "version": "19.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/facebook/react.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "react-dom",
+      "version": "19.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/facebook/react.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "readdirp",
+      "version": "5.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/paulmillr/readdirp.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "redis-errors",
+      "version": "1.2.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/NodeRedis/redis-errors.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "reflect-metadata",
+      "version": "0.2.2",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/rbuckton/reflect-metadata.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "remeda",
+      "version": "2.33.4",
+      "license": "MIT",
+      "licenseFile": null,
+      "upstreamSource": "git+https://github.com/remeda/remeda.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "floatdrop/require-from-string",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "resolve-pkg-maps",
+      "version": "1.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "privatenumber/resolve-pkg-maps",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "ret",
+      "version": "0.5.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/fent/ret.js.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "retry",
+      "version": "0.12.0",
+      "license": "MIT",
+      "licenseFile": "License",
+      "upstreamSource": "git://github.com/tim-kos/node-retry.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "robust-predicates",
+      "version": "3.0.3",
+      "license": "Unlicense",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/mourner/robust-predicates.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "rou3",
+      "version": "0.9.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "h3js/rou3",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "router",
+      "version": "2.3.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "pillarjs/router",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "rxjs",
+      "version": "7.8.2",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "https://github.com/reactivex/rxjs.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "safe-regex2",
+      "version": "5.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/fastify/safe-regex2.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ChALkeR/safer-buffer.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "scheduler",
+      "version": "0.26.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/facebook/react.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "semver",
+      "version": "7.8.6",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/npm/node-semver.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "send",
+      "version": "1.2.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "pillarjs/send",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "serve-static",
+      "version": "2.2.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "expressjs/serve-static",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "set-cookie-parser",
+      "version": "3.2.3",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "nfriedly/set-cookie-parser",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "setprototypeof",
+      "version": "1.2.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/wesleytodd/setprototypeof.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "sharp",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/lovell/sharp.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "kevva/shebang-command",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "sindresorhus/shebang-regex",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "side-channel",
+      "version": "1.1.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/side-channel.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "side-channel-list",
+      "version": "1.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/side-channel-list.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "side-channel-map",
+      "version": "1.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/side-channel-map.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "side-channel-weakmap",
+      "version": "1.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/ljharb/side-channel-weakmap.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "signal-exit",
+      "version": "4.1.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "https://github.com/tapjs/signal-exit.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "signal-exit",
+      "version": "3.0.7",
+      "license": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "https://github.com/tapjs/signal-exit.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "source-map-js",
+      "version": "1.2.4",
+      "license": "BSD-3-Clause",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "7rulnik/source-map-js",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "split2",
+      "version": "4.2.0",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/mcollina/split2.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "sql-escaper",
+      "version": "1.9.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/mysqljs/sql-escaper.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "standard-as-callback",
+      "version": "2.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/luin/asCallback.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "statuses",
+      "version": "2.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/statuses",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "std-env",
+      "version": "3.10.0",
+      "license": "MIT",
+      "licenseFile": "LICENCE",
+      "upstreamSource": "unjs/std-env",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "streamsearch",
+      "version": "1.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "http://github.com/mscdex/streamsearch.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "strtok3",
+      "version": "10.8.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "git+https://github.com/Borewit/strtok3.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "styled-jsx",
+      "version": "5.1.6",
+      "license": "MIT",
+      "licenseFile": "license.md",
+      "upstreamSource": "vercel/styled-jsx",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "tailwind-merge",
+      "version": "3.7.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "https://github.com/dcastil/tailwind-merge.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "tailwindcss",
+      "version": "4.3.5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/tailwindlabs/tailwindcss.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "tapable",
+      "version": "2.3.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "http://github.com/webpack/tapable.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "toidentifier",
+      "version": "1.0.1",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "component/toidentifier",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "token-types",
+      "version": "6.2.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "git+https://github.com/Borewit/token-types.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "https://github.com/Microsoft/tslib.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "https://github.com/Microsoft/tslib.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "tsx",
+      "version": "4.19.4",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "privatenumber/tsx",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "turbo",
+      "version": "2.9.14",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/vercel/turborepo",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "type-is",
+      "version": "2.1.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/type-is",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "type-is",
+      "version": "1.6.18",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/type-is",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "typescript",
+      "version": "5.8.3",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE.txt",
+      "upstreamSource": "https://github.com/microsoft/TypeScript.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "uid",
+      "version": "2.0.2",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "lukeed/uid",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "uint8array-extras",
+      "version": "1.6.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "sindresorhus/uint8array-extras",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "undici-types",
+      "version": "7.24.6",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/nodejs/undici.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "unpipe",
+      "version": "1.0.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "stream-utils/unpipe",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "valibot",
+      "version": "1.4.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE.md",
+      "upstreamSource": "https://github.com/open-circle/valibot",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "vary",
+      "version": "1.1.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "jshttp/vary",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "wrappy",
+      "version": "1.0.2",
+      "license": "ISC",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "https://github.com/npm/wrappy",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "xtend",
+      "version": "4.0.2",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git://github.com/Raynos/xtend.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "yauzl",
+      "version": "3.4.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/thejoshwolfe/yauzl.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "zeptomatch",
+      "version": "2.1.0",
+      "license": "MIT",
+      "licenseFile": "license",
+      "upstreamSource": "github:fabiospampinato/zeptomatch",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    },
+    {
+      "project": "developer-cloud",
+      "name": "zod",
+      "version": "4.6.7",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstreamSource": "git+https://github.com/colinhacks/zod.git",
+      "platformSpecific": false,
+      "approvalStatus": "APPROVED_PERMISSIVE"
+    }
+  ]
+}
