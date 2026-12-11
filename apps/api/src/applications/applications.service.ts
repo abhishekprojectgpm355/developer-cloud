@@ -12,6 +12,7 @@ import {
   type ProvisionableResourceType,
   buildSafeZipArchive,
   generateTemplateStarterFiles,
+  getStaticSiteLiveUrls,
   getBuiltInTemplate,
   normalizeResourceSpec,
 } from '@cloud/provisioning';
@@ -741,7 +742,7 @@ export class ApplicationsService {
                 ? {
                     id: site.id,
                     subdomain: site.defaultHostname,
-                    primaryUrl: site.defaultHostname ? `http://${site.defaultHostname}:8088` : null,
+                    primaryUrl: getStaticSiteLiveUrls(site, r).httpUrl,
                     activeDeploymentId: site.activeDeploymentId,
                   }
                 : null,
@@ -885,7 +886,9 @@ export class ApplicationsService {
       metadata: { staticSiteId: siteBinding.resource.staticSite.id },
     });
 
-    return deployment;
+    const published = await this.getApplicationDetail(userId, workspaceId, applicationId);
+    const url = published.bindings.find((b) => b.resourceType === 'STATIC_SITE')?.resource?.staticSite?.primaryUrl ?? null;
+    return { ...deployment, url };
   }
 
   async archiveApplication(userId: string, workspaceId: string, applicationId: string) {

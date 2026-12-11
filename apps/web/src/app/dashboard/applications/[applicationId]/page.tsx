@@ -409,8 +409,9 @@ export default function ApplicationDetailPage() {
                       Trusted Static Frontend Deployment
                     </CardTitle>
                     <CardDescription>
-                      Build and publish the platform-generated static frontend bundle directly to{' '}
+                      Publish the starter page to{' '}
                       <span className="font-mono">{staticBinding.resource.staticSite.subdomain}</span>.
+                      To publish your own application, upload its built ZIP in Static Hosting.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-wrap items-center justify-between gap-4">
@@ -427,7 +428,7 @@ export default function ApplicationDetailPage() {
                             {staticBinding.resource.staticSite.primaryUrl}
                           </a>
                         ) : (
-                          <span className="text-muted-foreground">Pending</span>
+                          <span className="text-muted-foreground">Publish a deployment to get a live URL.</span>
                         )}
                       </div>
                       <div className="text-xs text-muted-foreground">
