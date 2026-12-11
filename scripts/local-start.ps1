@@ -1,5 +1,6 @@
 param(
   [switch]$SkipInfra,
+  [string]$ProjectName = 'developer-cloud',
   [ValidateSet('runtime-agent', 'build-agent', 'worker', 'api', 'web')]
   [string[]]$Only
 )
@@ -17,7 +18,7 @@ New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 
 if (-not $SkipInfra) {
   Write-Host '[1/3] Starting local Docker infrastructure (preserving persistent volumes)...'
-  docker compose --env-file $EnvFile -f (Join-Path $Root 'infrastructure\compose\compose.yaml') up -d
+  docker compose -p $ProjectName --env-file $EnvFile -f (Join-Path $Root 'infrastructure\compose\compose.yaml') up -d
   if ($LASTEXITCODE -ne 0) {
     throw 'docker compose up -d failed.'
   }
@@ -61,6 +62,18 @@ function Test-PortOpen([int]$Port) {
 }
 
 Set-SanitizedEnv
+
+$localDefaults = @{
+  STATIC_HOSTING_ROOT = Join-Path $Root '.data/static-hosting'
+  CONTAINER_HOSTING_ROOT = Join-Path $Root '.data/container-hosting'
+  BACKUP_STORAGE_DIR = Join-Path $Root '.data/db-backups'
+  CONTAINER_RUNTIME_NETWORK = "${ProjectName}_apps_runtime_internal"
+}
+foreach ($key in $localDefaults.Keys) {
+  if (![Environment]::GetEnvironmentVariable($key, 'Process')) {
+    [Environment]::SetEnvironmentVariable($key, $localDefaults[$key], 'Process')
+  }
+}
 
 Write-Host '[2/3] Starting local Developer Cloud Node.js daemons...'
 

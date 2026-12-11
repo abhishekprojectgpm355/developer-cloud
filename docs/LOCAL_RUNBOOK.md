@@ -1,9 +1,12 @@
 # Developer Cloud — Local Operational Runbook
 
 ## Startup, Status, and Shutdown
+- **Fresh clone:** `.\scripts\local-setup.ps1` initializes local infrastructure and waits for the API and login page. Install Node.js 24, pnpm 10.11.0 and Docker Desktop first. Stop any other stack using the same local ports before setup.
 - **Start:** `.\scripts\local-start.ps1` (use `-SkipInfra` when Docker Compose services are already healthy).
 - **Status:** `.\scripts\local-status.ps1`
 - **Stop:** `.\scripts\local-stop.ps1` (preserves Docker volumes and database state).
+
+If you supplied `-ProjectName` during setup, pass the same name to the start, status, and stop scripts.
 
 ## Health & Diagnostics
 - Control-Plane API: `http://127.0.0.1:4000/api/v1/health/ready`

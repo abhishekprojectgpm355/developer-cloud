@@ -2,6 +2,16 @@
 name: developer-cloud
 
 services:
+  registry:
+    image: registry:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - registry_data:/var/lib/registry
+    networks:
+      - cloud_internal
+
   postgres:
     image: ${POSTGRES_IMAGE:?PostgreSQL image required}
     restart: unless-stopped
@@ -508,6 +518,7 @@ networks:
     internal: true
 
 volumes:
+  registry_data:
   postgres_data:
   valkey_data:
   seaweedfs_master_data:

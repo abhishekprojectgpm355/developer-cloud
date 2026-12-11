@@ -1,9 +1,11 @@
+param([string]$ProjectName = 'developer-cloud')
+
 $ErrorActionPreference = 'Continue'
 $Root = Split-Path -Parent $PSScriptRoot
 $EnvFile = Join-Path $Root '.env'
 
 Write-Host '=== Docker Infrastructure ==='
-docker compose --env-file $EnvFile -f (Join-Path $Root 'infrastructure\compose\compose.yaml') ps --format 'table {{.Name}}\t{{.State}}\t{{.Status}}'
+docker compose -p $ProjectName --env-file $EnvFile -f (Join-Path $Root 'infrastructure\compose\compose.yaml') ps --format 'table {{.Name}}\t{{.State}}\t{{.Status}}'
 
 Write-Host ''
 Write-Host '=== Local TCP Ports ==='
