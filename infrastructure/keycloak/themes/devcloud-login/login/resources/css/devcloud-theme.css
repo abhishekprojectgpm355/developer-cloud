@@ -1,11 +1,11 @@
 :root {
-  --dc-primary: #2563EB;
-  --dc-bg: #020617;
-  --dc-card: #0F172A;
-  --dc-text: #F8FAFC;
-  --dc-muted: #94A3B8;
-  --dc-border: rgba(148, 163, 184, 0.22);
-  --dc-radius: 8px;
+  --dc-primary: #059669;
+  --dc-bg: #0B1513;
+  --dc-card: #10211E;
+  --dc-text: #EAF3F0;
+  --dc-muted: #9FB5AE;
+  --dc-border: rgba(160, 242, 216, 0.18);
+  --dc-radius: 10px;
 }
 
 .dc-mode-light {

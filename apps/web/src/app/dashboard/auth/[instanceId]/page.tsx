@@ -94,7 +94,12 @@ export default function AuthInstanceDetailPage() {
   const [newClientId, setNewClientId] = React.useState('');
   const [newClientName, setNewClientName] = React.useState('');
   const [newClientType, setNewClientType] = React.useState<'PUBLIC_PKCE' | 'CONFIDENTIAL'>('CONFIDENTIAL');
-  const [newRedirects, setNewRedirects] = React.useState('http://127.0.0.1:3000/oidc-demo/callback');
+  const [newRedirects, setNewRedirects] = React.useState('http://127.0.0.1:3000/auth/callback');
+  const [pkceFlow, setPkceFlow] = React.useState<'login' | 'register'>('login');
+  const [pkceScope, setPkceScope] = React.useState('openid profile email');
+  const [pkcePrompt, setPkcePrompt] = React.useState('');
+  const [pkceRedirectByClient, setPkceRedirectByClient] = React.useState<Record<string, string>>({});
+  const [copiedAuthUrlClientId, setCopiedAuthUrlClientId] = React.useState<string | null>(null);
 
   const [showNewUser, setShowNewUser] = React.useState(false);
   const [newUsername, setNewUsername] = React.useState('');
@@ -160,7 +165,32 @@ export default function AuthInstanceDetailPage() {
     return () => clearInterval(timer);
   }, [inFlight, loadAll]);
 
-  async function handleTestPkceLogin(clientId: string) {
+  function buildCustomAuthorizeUrl(
+    clientId: string,
+    redirectUris: string[],
+    codeChallenge = '<PKCE_S256_CHALLENGE>',
+    state = '<RANDOM_STATE>',
+  ) {
+    if (!instance?.issuerUrl) return '';
+    const defaultRedirect =
+      typeof window !== 'undefined' && redirectUris.includes(`${window.location.origin}/auth/callback`)
+        ? `${window.location.origin}/auth/callback`
+        : (redirectUris[0] ?? (typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : 'http://127.0.0.1:3000/auth/callback'));
+    const redirectUri = pkceRedirectByClient[clientId] || defaultRedirect;
+    const endpoint = pkceFlow === 'register' ? 'registrations' : 'auth';
+    const authUrl = new URL(`${instance.issuerUrl}/protocol/openid-connect/${endpoint}`);
+    authUrl.searchParams.set('client_id', clientId);
+    authUrl.searchParams.set('redirect_uri', redirectUri);
+    authUrl.searchParams.set('response_type', 'code');
+    authUrl.searchParams.set('scope', pkceScope.trim() || 'openid profile email');
+    authUrl.searchParams.set('code_challenge', codeChallenge);
+    authUrl.searchParams.set('code_challenge_method', 'S256');
+    authUrl.searchParams.set('state', state);
+    if (pkcePrompt) authUrl.searchParams.set('prompt', pkcePrompt);
+    return authUrl.toString();
+  }
+
+  async function handleTestPkceLogin(clientId: string, redirectUris: string[]) {
     if (!instance?.issuerUrl || !activeWorkspace) return;
     const verifierBytes = crypto.getRandomValues(new Uint8Array(32));
     const codeVerifier = base64Url(verifierBytes.buffer);
@@ -171,28 +201,26 @@ export default function AuthInstanceDetailPage() {
     const codeChallenge = base64Url(challengeBuf);
     const state = base64Url(crypto.getRandomValues(new Uint8Array(16)).buffer);
 
+    const defaultRedirect =
+      typeof window !== 'undefined' && redirectUris.includes(`${window.location.origin}/auth/callback`)
+        ? `${window.location.origin}/auth/callback`
+        : (redirectUris[0] ?? (typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : 'http://127.0.0.1:3000/auth/callback'));
+    const chosenRedirectUri = pkceRedirectByClient[clientId] || defaultRedirect;
+
     sessionStorage.setItem(
-      'oidc_demo_tx',
+      'oidc_pkce_tx',
       JSON.stringify({
         issuerUrl: instance.issuerUrl,
         clientId,
         codeVerifier,
         state,
+        redirectUri: chosenRedirectUri,
         workspaceId: activeWorkspace.id,
         instanceId: instance.id,
       }),
     );
 
-    const redirectUri = `${window.location.origin}/oidc-demo/callback`;
-    const authUrl = new URL(`${instance.issuerUrl}/protocol/openid-connect/auth`);
-    authUrl.searchParams.set('client_id', clientId);
-    authUrl.searchParams.set('redirect_uri', redirectUri);
-    authUrl.searchParams.set('response_type', 'code');
-    authUrl.searchParams.set('scope', 'openid profile email');
-    authUrl.searchParams.set('code_challenge', codeChallenge);
-    authUrl.searchParams.set('code_challenge_method', 'S256');
-    authUrl.searchParams.set('state', state);
-    window.location.href = authUrl.toString();
+    window.location.href = buildCustomAuthorizeUrl(clientId, redirectUris, codeChallenge, state);
   }
 
   async function handleToggleRegistration() {
@@ -697,28 +725,51 @@ const { payload } = await jwtVerify(token, JWKS, { issuer: '${instance.issuerUrl
               ) : null}
 
               <div className="divide-y divide-border text-sm">
-                {instance.clients.map((c) => (
-                  <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                    <div className="space-y-0.5">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono font-medium">{c.clientId}</span>
-                        <Badge variant="default">{c.clientType}</Badge>
+                {instance.clients.map((c) => {
+                  const redirectList = (c.redirectUris as string[]) ?? [];
+                  const previewUrl =
+                    c.clientType === 'PUBLIC_PKCE' && instance.status === 'READY'
+                      ? buildCustomAuthorizeUrl(c.clientId, redirectList)
+                      : '';
+                  return (
+                  <div key={c.id} className="space-y-3 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono font-medium">{c.clientId}</span>
+                          <Badge variant="default">{c.clientType}</Badge>
+                          <Badge variant="secondary">Template: devcloud-login</Badge>
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          Redirects: {redirectList.join(', ')}
+                        </div>
                       </div>
-                      <div className="text-xs text-muted-foreground">
-                        Redirects: {(c.redirectUris as string[]).join(', ')}
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {c.clientType === 'PUBLIC_PKCE' && instance.status === 'READY' ? (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => void handleTestPkceLogin(c.clientId)}
-                        >
-                          <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-                          Test OIDC PKCE Login
-                        </Button>
-                      ) : null}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {c.clientType === 'PUBLIC_PKCE' && instance.status === 'READY' ? (
+                          <>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => {
+                                if (previewUrl) {
+                                  void navigator.clipboard?.writeText(previewUrl);
+                                  setCopiedAuthUrlClientId(c.clientId);
+                                  setTimeout(() => setCopiedAuthUrlClientId(null), 2000);
+                                }
+                              }}
+                            >
+                              {copiedAuthUrlClientId === c.clientId ? 'Copied URL' : 'Copy OIDC URL'}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="default"
+                              onClick={() => void handleTestPkceLogin(c.clientId, redirectList)}
+                            >
+                              <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                              {pkceFlow === 'register' ? 'Test OIDC Register' : 'Test OIDC PKCE Login'}
+                            </Button>
+                          </>
+                        ) : null}
                       {c.clientType === 'CONFIDENTIAL' && canManageAdmin ? (
                         <>
                           <Button
@@ -754,8 +805,67 @@ const { payload } = await jwtVerify(token, JWKS, { issuer: '${instance.issuerUrl
                         </Button>
                       ) : null}
                     </div>
+                    </div>
+                    {c.clientType === 'PUBLIC_PKCE' && instance.status === 'READY' && (
+                      <div className="space-y-2 rounded-lg border border-border bg-muted/30 p-3 text-xs">
+                        <div className="grid gap-2 sm:grid-cols-4">
+                          <label className="space-y-1">
+                            <span className="text-[11px] font-medium text-muted-foreground">Flow</span>
+                            <select
+                              value={pkceFlow}
+                              onChange={(e) => setPkceFlow(e.target.value as 'login' | 'register')}
+                              className="h-8 w-full rounded border border-input bg-background px-2 text-xs"
+                            >
+                              <option value="login">Sign In (Login)</option>
+                              <option value="register">Create Account (Register)</option>
+                            </select>
+                          </label>
+                          <label className="space-y-1">
+                            <span className="text-[11px] font-medium text-muted-foreground">Redirect URI</span>
+                            <select
+                              value={pkceRedirectByClient[c.clientId] || redirectList[0] || ''}
+                              onChange={(e) =>
+                                setPkceRedirectByClient((prev) => ({ ...prev, [c.clientId]: e.target.value }))
+                              }
+                              className="h-8 w-full rounded border border-input bg-background px-2 text-xs"
+                            >
+                              {redirectList.map((uri) => (
+                                <option key={uri} value={uri}>
+                                  {uri}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                          <label className="space-y-1">
+                            <span className="text-[11px] font-medium text-muted-foreground">Scopes</span>
+                            <Input
+                              value={pkceScope}
+                              onChange={(e) => setPkceScope(e.target.value)}
+                              className="h-8 text-xs"
+                              placeholder="openid profile email"
+                            />
+                          </label>
+                          <label className="space-y-1">
+                            <span className="text-[11px] font-medium text-muted-foreground">Prompt</span>
+                            <select
+                              value={pkcePrompt}
+                              onChange={(e) => setPkcePrompt(e.target.value)}
+                              className="h-8 w-full rounded border border-input bg-background px-2 text-xs"
+                            >
+                              <option value="">Default</option>
+                              <option value="login">Force Login (prompt=login)</option>
+                              <option value="consent">Consent (prompt=consent)</option>
+                            </select>
+                          </label>
+                        </div>
+                        <div className="break-all rounded border border-border bg-background p-2 font-mono text-[11px] text-muted-foreground">
+                          {previewUrl}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </CardContent>
           </Card>

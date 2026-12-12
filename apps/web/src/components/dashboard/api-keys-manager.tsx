@@ -44,6 +44,12 @@ export function ApiKeysManager() {
   const [copied, setCopied] = React.useState(false);
   const [confirmRevokeId, setConfirmRevokeId] = React.useState<string | null>(null);
   const [revokingId, setRevokingId] = React.useState<string | null>(null);
+  const [guideService, setGuideService] = React.useState<
+    'overview' | 'databases' | 'storage' | 'cache' | 'queues' | 'schedules' | 'secrets' | 'app-auth' | 'containers'
+  >('overview');
+  const [testApiKey, setTestApiKey] = React.useState('');
+  const [testingKey, setTestingKey] = React.useState(false);
+  const [testResult, setTestResult] = React.useState<{ ok: boolean; payload: unknown } | null>(null);
 
   const workspaceId = activeWorkspace?.id ?? '';
   const canManageKeys =
@@ -564,22 +570,158 @@ export function ApiKeysManager() {
 
       <Card>
         <CardHeader>
-          <CardTitle>SDK &amp; CLI Quick Start</CardTitle>
-          <CardDescription>Authenticate against the Developer Cloud API using your API key.</CardDescription>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <CardTitle>Direct Project API Setup &amp; SDK Integration</CardTitle>
+              <CardDescription>
+                Connect any external backend, script, or frontend directly to Developer Cloud services via REST API or @cloud/sdk.
+              </CardDescription>
+            </div>
+            <a
+              href="/api/v1/openapi.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--muted)]"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              OpenAPI 3.1 Spec
+            </a>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4 min-w-0">
+          <div className="space-y-2 rounded-lg border border-[var(--border)] bg-[var(--muted)]/20 p-3">
+            <div className="text-xs font-medium">Test Direct API Key Connection (GET /api/v1/whoami)</div>
+            <div className="flex flex-wrap gap-2">
+              <Input
+                type="password"
+                placeholder="Paste dcloud_live_... key (not stored in browser)"
+                value={testApiKey}
+                onChange={(e) => setTestApiKey(e.target.value)}
+                className="max-w-md font-mono text-xs"
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={testingKey || !testApiKey.trim()}
+                onClick={async () => {
+                  setTestingKey(true);
+                  setTestResult(null);
+                  try {
+                    const r = await fetch('/api/v1/whoami', {
+                      headers: { Authorization: `Bearer ${testApiKey.trim()}` },
+                    });
+                    const data = await r.json().catch(() => ({}));
+                    setTestResult({ ok: r.ok, payload: data });
+                  } catch (err) {
+                    setTestResult({ ok: false, payload: { message: err instanceof Error ? err.message : 'Request failed' } });
+                  } finally {
+                    setTestingKey(false);
+                  }
+                }}
+              >
+                {testingKey ? 'Verifying...' : 'Verify API Connection'}
+              </Button>
+            </div>
+            {testResult && (
+              <pre
+                className={`overflow-x-auto rounded border p-2 font-mono text-[11px] ${
+                  testResult.ok
+                    ? 'border-emerald-500/40 bg-emerald-500/10'
+                    : 'border-red-500/40 bg-red-500/10'
+                }`}
+              >
+                {JSON.stringify(testResult.payload, null, 2)}
+              </pre>
+            )}
+          </div>
+
           <CodeBlock
             language="bash"
-            title="CLI (devcloud)"
-            code={`export DEVCLOUD_API_KEY="dcloud_live_..."
-devcloud whoami
-devcloud workspace list
-devcloud usage --workspace ${workspaceId}`}
+            title="Project .env Configuration"
+            code={`DEVCLOUD_API_URL="http://127.0.0.1:4000"
+DEVCLOUD_WORKSPACE_ID="${workspaceId}"${projectId ? `\nDEVCLOUD_PROJECT_ID="${projectId}"` : ''}
+DEVCLOUD_API_KEY="dcloud_live_..."`}
           />
-          <CodeBlock
-            language="typescript"
-            title="TypeScript SDK (@cloud/sdk)"
-            code={`import { DeveloperCloudClient } from '@cloud/sdk';
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Label htmlFor="api-guide-service" className="text-xs font-medium">
+                Select Service Integration Snippet:
+              </Label>
+              <select
+                id="api-guide-service"
+                value={guideService}
+                onChange={(e) => setGuideService(e.target.value as typeof guideService)}
+                className="h-8 rounded border border-[var(--input)] bg-[var(--background)] px-2 text-xs"
+              >
+                <option value="overview">REST Auth &amp; Health</option>
+                <option value="databases">PostgreSQL Databases</option>
+                <option value="storage">Object Storage</option>
+                <option value="cache">Valkey Cache</option>
+                <option value="queues">Message Queues</option>
+                <option value="schedules">Scheduled Jobs</option>
+                <option value="secrets">Secrets Manager</option>
+                <option value="app-auth">App Auth (OIDC)</option>
+                <option value="containers">Container Apps</option>
+              </select>
+            </div>
+            <CodeBlock
+              language="typescript"
+              title={`Node.js / TypeScript Integration (${guideService})`}
+              code={
+                guideService === 'databases'
+                  ? `const res = await fetch('http://127.0.0.1:4000/api/v1/workspaces/${workspaceId}/databases', {
+  headers: { Authorization: \`Bearer \${process.env.DEVCLOUD_API_KEY}\` },
+});
+const databases = await res.json();`
+                  : guideService === 'storage'
+                    ? `const res = await fetch('http://127.0.0.1:4000/api/v1/workspaces/${workspaceId}/storage/buckets', {
+  headers: { Authorization: \`Bearer \${process.env.DEVCLOUD_API_KEY}\` },
+});
+const buckets = await res.json();`
+                    : guideService === 'cache'
+                      ? `await fetch('http://127.0.0.1:4000/api/v1/workspaces/${workspaceId}/caches/<CACHE_ID>/entries', {
+  method: 'PUT',
+  headers: {
+    Authorization: \`Bearer \${process.env.DEVCLOUD_API_KEY}\`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({ key: 'session:123', value: 'active', ttlSeconds: 300 }),
+});`
+                      : guideService === 'queues'
+                        ? `await fetch('http://127.0.0.1:4000/api/v1/workspaces/${workspaceId}/queues/<QUEUE_ID>/jobs', {
+  method: 'POST',
+  headers: {
+    Authorization: \`Bearer \${process.env.DEVCLOUD_API_KEY}\`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({ name: 'send-welcome-email', payload: { userId: 'u_1' } }),
+});`
+                        : guideService === 'schedules'
+                          ? `const res = await fetch('http://127.0.0.1:4000/api/v1/workspaces/${workspaceId}/schedules', {
+  headers: { Authorization: \`Bearer \${process.env.DEVCLOUD_API_KEY}\` },
+});`
+                          : guideService === 'secrets'
+                            ? `const res = await fetch('http://127.0.0.1:4000/api/v1/workspaces/${workspaceId}/secrets/<SECRET_ID>/retrieve', {
+  method: 'POST',
+  headers: { Authorization: \`Bearer \${process.env.DEVCLOUD_API_KEY}\` },
+});
+const { value } = await res.json();`
+                            : guideService === 'app-auth'
+                              ? `const res = await fetch('http://127.0.0.1:4000/api/v1/workspaces/${workspaceId}/app-auth/<INSTANCE_ID>/verify-token', {
+  method: 'POST',
+  headers: {
+    Authorization: \`Bearer \${process.env.DEVCLOUD_API_KEY}\`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({ token: userAccessToken }),
+});`
+                              : guideService === 'containers'
+                                ? `const res = await fetch('http://127.0.0.1:4000/api/v1/workspaces/${workspaceId}/container-apps', {
+  headers: { Authorization: \`Bearer \${process.env.DEVCLOUD_API_KEY}\` },
+});`
+                                : `import { DeveloperCloudClient } from '@cloud/sdk';
 
 const client = new DeveloperCloudClient({
   baseUrl: 'http://127.0.0.1:4000',
@@ -588,7 +730,18 @@ const client = new DeveloperCloudClient({
 });
 
 const identity = await client.whoami();
-const buckets = await client.storage.listBuckets();`}
+const ops = await client.resources.listOperations({ limit: 10 });`
+              }
+            />
+          </div>
+
+          <CodeBlock
+            language="bash"
+            title="CLI (devcloud)"
+            code={`export DEVCLOUD_API_KEY="dcloud_live_..."
+devcloud whoami
+devcloud workspace list
+devcloud usage --workspace ${workspaceId}`}
           />
         </CardContent>
       </Card>

@@ -32,6 +32,8 @@ export const DEVELOPER_API_SCOPES = [
   { scope: 'observability:read', description: 'Read resource metrics, health, logs, alert rules, and incidents.' },
   { scope: 'observability:manage', description: 'Create/update alert rules and acknowledge/resolve incidents.' },
   { scope: 'billing:read', description: 'Read workspace billing summary, estimates, and statements.' },
+  { scope: 'subdomains:read', description: 'List workspace reserved subdomains and DNS targets.' },
+  { scope: 'subdomains:manage', description: 'Reserve, configure CNAME/TXT, and release workspace subdomains.' },
 ] as const;
 
 export type DeveloperApiScope = (typeof DEVELOPER_API_SCOPES)[number]['scope'];
@@ -216,6 +218,11 @@ export function resolveApiKeyRoutePolicy(method: string, path: string): RoutePol
     }
     if (m === 'GET') return { requiredScope: 'observability:read' };
     return { requiredScope: 'observability:manage' };
+  }
+
+  if (/^\/api\/v1\/workspaces\/[^/]+\/subdomains/.test(cleanPath)) {
+    if (m === 'GET') return { requiredScope: 'subdomains:read' };
+    return { requiredScope: 'subdomains:manage' };
   }
 
   if (/^\/api\/v1\/workspaces\/[^/]+(\/(overview|search))?$/.test(cleanPath) && m === 'GET') {

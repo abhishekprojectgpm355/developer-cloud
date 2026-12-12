@@ -38,6 +38,17 @@ export interface CreateResourceBody {
   spec?: unknown;
 }
 
+export const DEFAULT_PROVIDER_BY_RESOURCE_TYPE: Record<ProvisionableResourceType, string> = {
+  POSTGRESQL: 'POSTGRESQL',
+  OBJECT_STORAGE: 'SEAWEEDFS',
+  APP_AUTH: 'KEYCLOAK',
+  STATIC_SITE: 'STATIC_HOSTING',
+  CONTAINER_APP: 'CONTAINER_HOSTING',
+  CACHE_INSTANCE: 'PLATFORM_DATAPLANE',
+  MESSAGE_QUEUE: 'PLATFORM_DATAPLANE',
+  SCHEDULED_JOB: 'PLATFORM_DATAPLANE',
+};
+
 type PrismaTx = Parameters<Parameters<VerifiedPrismaClient['$transaction']>[0]>[0];
 
 @Injectable()
@@ -473,7 +484,7 @@ export class ResourcesService {
     const requestedProvider =
       typeof body.provider === 'string' && body.provider.trim()
         ? body.provider.trim().toUpperCase()
-        : 'MOCK';
+        : DEFAULT_PROVIDER_BY_RESOURCE_TYPE[type];
 
     let adapter;
     try {

@@ -109,7 +109,7 @@ test('HST-18-03: Static preview limit (max 3) and unverified primary domain reje
         activeDeploymentId: 'dep_prod',
         deployments: [],
         domains: [],
-        resource: { id: 'res_1', status: 'READY', isSimulation: false, workspaceId: 'ws_1' },
+        resource: { id: 'res_1', status: 'READY', isSimulation: false, workspaceId: 'ws_1', environment: { slug: 'development' } },
       }),
     },
     siteDeployment: {

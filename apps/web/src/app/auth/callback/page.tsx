@@ -6,7 +6,7 @@ import { CheckCircle2, AlertCircle, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-export default function OidcDemoCallbackPage() {
+export default function OidcCallbackPage() {
   const [status, setStatus] = React.useState<'loading' | 'verified' | 'error'>('loading');
   const [error, setError] = React.useState<string | null>(null);
   const [claims, setClaims] = React.useState<Record<string, unknown> | null>(null);
@@ -17,7 +17,15 @@ export default function OidcDemoCallbackPage() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
     const state = params.get('state');
-    const rawTx = sessionStorage.getItem('oidc_demo_tx');
+    const oauthError = params.get('error');
+    const oauthErrorDesc = params.get('error_description');
+    const rawTx = sessionStorage.getItem('oidc_pkce_tx');
+
+    if (oauthError) {
+      setStatus('error');
+      setError(oauthErrorDesc || oauthError);
+      return;
+    }
 
     if (!code || !rawTx) {
       setStatus('error');
@@ -30,10 +38,12 @@ export default function OidcDemoCallbackPage() {
       clientId: string;
       codeVerifier: string;
       state: string;
+      redirectUri?: string;
       workspaceId: string;
       instanceId: string;
     };
-    setBackPath(`/dashboard/auth/${tx.instanceId}`);
+    const instanceBackPath = `/dashboard/auth/${tx.instanceId}`;
+    setBackPath(instanceBackPath);
 
     if (state !== tx.state) {
       setStatus('error');
@@ -43,6 +53,7 @@ export default function OidcDemoCallbackPage() {
 
     (async () => {
       try {
+        const redirectUri = tx.redirectUri || `${window.location.origin}/auth/callback`;
         const tokenRes = await fetch(`${tx.issuerUrl}/protocol/openid-connect/token`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -50,7 +61,7 @@ export default function OidcDemoCallbackPage() {
             grant_type: 'authorization_code',
             client_id: tx.clientId,
             code,
-            redirect_uri: `${window.location.origin}/oidc-demo/callback`,
+            redirect_uri: redirectUri,
             code_verifier: tx.codeVerifier,
           }).toString(),
         });
@@ -82,19 +93,19 @@ export default function OidcDemoCallbackPage() {
         if (tokenData.id_token) {
           endSess.searchParams.set('id_token_hint', tokenData.id_token);
         }
-        endSess.searchParams.set('post_logout_redirect_uri', `${window.location.origin}${backPath}`);
+        endSess.searchParams.set('post_logout_redirect_uri', `${window.location.origin}${instanceBackPath}`);
         setLogoutUrl(endSess.toString());
-        sessionStorage.removeItem('oidc_demo_tx');
+        sessionStorage.removeItem('oidc_pkce_tx');
         setStatus('verified');
       } catch (err) {
         setStatus('error');
         setError(err instanceof Error ? err.message : 'OIDC verification failed');
       }
     })();
-  }, [backPath]);
+  }, []);
 
   return (
-    <div className="mx-auto max-w-xl py-16 px-4">
+    <div className="mx-auto max-w-xl px-4 py-16">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -119,17 +130,17 @@ export default function OidcDemoCallbackPage() {
               {JSON.stringify(claims, null, 2)}
             </pre>
           )}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap gap-2">
             <Link href={backPath}>
               <Button variant="outline" size="sm">
-                Back to Auth Instance
+                Back to Auth Studio
               </Button>
             </Link>
             {logoutUrl ? (
               <a href={logoutUrl}>
-                <Button size="sm" variant="destructive">
+                <Button variant="outline" size="sm">
                   <LogOut className="mr-1.5 h-3.5 w-3.5" />
-                  OIDC Logout
+                  End OIDC Session
                 </Button>
               </a>
             ) : null}

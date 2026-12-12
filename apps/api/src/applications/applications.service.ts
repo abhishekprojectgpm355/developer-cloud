@@ -17,22 +17,11 @@ import {
 } from '@cloud/provisioning';
 import { Readable } from 'node:stream';
 import { DatabaseService } from '../database/database.service';
-import { ResourcesService } from '../resources/resources.service';
+import { DEFAULT_PROVIDER_BY_RESOURCE_TYPE, ResourcesService } from '../resources/resources.service';
 import { StaticHostingService } from '../static-hosting/static-hosting.service';
 import { AuditService } from '../workspaces/audit.service';
 import { WorkspaceAuthzService } from '../workspaces/workspace-authz.service';
 import { normalizeAndValidateSlug, validateRequiredName } from '../workspaces/workspace-validation';
-
-const PROVIDER_BY_TYPE: Record<ProvisionableResourceType, string> = {
-  POSTGRESQL: 'POSTGRESQL',
-  OBJECT_STORAGE: 'SEAWEEDFS',
-  APP_AUTH: 'KEYCLOAK',
-  STATIC_SITE: 'STATIC_HOSTING',
-  CONTAINER_APP: 'CONTAINER_HOSTING',
-  CACHE_INSTANCE: 'PLATFORM_DATAPLANE',
-  MESSAGE_QUEUE: 'PLATFORM_DATAPLANE',
-  SCHEDULED_JOB: 'PLATFORM_DATAPLANE',
-};
 
 const STEP_ORDER_BY_TYPE: Record<ProvisionableResourceType, number> = {
   POSTGRESQL: 1,
@@ -254,7 +243,7 @@ export class ApplicationsService {
         const spec = normalizeResourceSpec(slot.resourceType, slot.defaultSpec ?? {});
         const cap = await this.capacityAdmission.evaluate({
           workspaceId,
-          provider: PROVIDER_BY_TYPE[slot.resourceType],
+          provider: DEFAULT_PROVIDER_BY_RESOURCE_TYPE[slot.resourceType],
           resourceType: slot.resourceType,
           storageMb: spec.storageMb,
           memoryMb: spec.memoryMb,
@@ -512,7 +501,7 @@ export class ApplicationsService {
                   name: `${app.name} ${binding.slotKey}`,
                   slug: `${app.slug}-${binding.slotKey}`.slice(0, 48),
                   type: resType,
-                  provider: PROVIDER_BY_TYPE[resType],
+                  provider: DEFAULT_PROVIDER_BY_RESOURCE_TYPE[resType],
                   spec: slotDef?.defaultSpec ?? {},
                 },
                 `app-${app.id}-${binding.slotKey}`,

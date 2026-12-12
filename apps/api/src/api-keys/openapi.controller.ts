@@ -13,7 +13,10 @@ export class OpenApiController {
         description:
           'Public workspace-scoped developer API for Developer Cloud (local development mode). Administrative endpoints (/api/v1/admin/*) and destructive/secret-reveal endpoints are session-only and excluded from API key access.',
       },
-      servers: [{ url: 'http://127.0.0.1:3000/api/v1', description: 'Local Development' }],
+      servers: [
+        { url: 'http://127.0.0.1:4000/api/v1', description: 'Direct Control-Plane API (Local)' },
+        { url: 'http://127.0.0.1:3000/api/v1', description: 'Web Proxy (Local)' },
+      ],
       components: {
         securitySchemes: {
           BearerApiKey: {
@@ -107,6 +110,82 @@ export class OpenApiController {
         },
         '/workspaces/{workspaceId}/container-apps/{appId}/stats': {
           get: { summary: 'Read container CPU/memory/PIDs stats', responses: { '200': { description: 'Stats' } } },
+        },
+        '/workspaces/{workspaceId}/operations': {
+          get: { summary: 'List workspace operations (supports status, type, projectId, environmentId, limit, cursor)', responses: { '200': { description: 'Paginated operations & counts' } } },
+        },
+        '/workspaces/{workspaceId}/operations/{operationId}/retry': {
+          post: { summary: 'Retry a failed operation', responses: { '202': { description: 'Accepted' } } },
+        },
+        '/workspaces/{workspaceId}/databases/{databaseId}/studio/sql/execute': {
+          post: { summary: 'Execute authorized SQL query in database studio', responses: { '200': { description: 'Query results' } } },
+        },
+        '/workspaces/{workspaceId}/storage/buckets/{bucketId}/objects/upload': {
+          post: { summary: 'Upload object to storage bucket', responses: { '201': { description: 'Uploaded' } } },
+        },
+        '/workspaces/{workspaceId}/storage/buckets/{bucketId}/objects/download': {
+          get: { summary: 'Download object from storage bucket', responses: { '200': { description: 'Object stream' } } },
+        },
+        '/workspaces/{workspaceId}/app-auth/{instanceId}/clients': {
+          get: { summary: 'List OIDC application clients', responses: { '200': { description: 'Clients' } } },
+          post: { summary: 'Create OIDC application client', responses: { '201': { description: 'Created client' } } },
+        },
+        '/workspaces/{workspaceId}/app-auth/{instanceId}/verify-token': {
+          post: { summary: 'Verify OIDC JWT access token against realm JWKS', responses: { '200': { description: 'Verified claims' } } },
+        },
+        '/workspaces/{workspaceId}/caches': {
+          get: { summary: 'List Valkey cache instances', responses: { '200': { description: 'Caches' } } },
+          post: { summary: 'Create Valkey cache instance', responses: { '202': { description: 'Accepted' } } },
+        },
+        '/workspaces/{workspaceId}/caches/{cacheId}/entries': {
+          get: { summary: 'Read cache entry by key', responses: { '200': { description: 'Cache value' } } },
+          put: { summary: 'Set cache entry with TTL', responses: { '200': { description: 'Stored' } } },
+          delete: { summary: 'Delete cache entry by key', responses: { '200': { description: 'Deleted' } } },
+        },
+        '/workspaces/{workspaceId}/queues': {
+          get: { summary: 'List message queues', responses: { '200': { description: 'Queues' } } },
+          post: { summary: 'Create message queue', responses: { '202': { description: 'Accepted' } } },
+        },
+        '/workspaces/{workspaceId}/queues/{queueId}/jobs': {
+          get: { summary: 'List queue jobs', responses: { '200': { description: 'Jobs' } } },
+          post: { summary: 'Enqueue a job', responses: { '201': { description: 'Enqueued' } } },
+        },
+        '/workspaces/{workspaceId}/queues/{queueId}/jobs/{jobId}/retry': {
+          post: { summary: 'Retry a failed queue job', responses: { '200': { description: 'Retried' } } },
+        },
+        '/workspaces/{workspaceId}/schedules': {
+          get: { summary: 'List scheduled jobs', responses: { '200': { description: 'Schedules' } } },
+          post: { summary: 'Create scheduled job', responses: { '202': { description: 'Accepted' } } },
+        },
+        '/workspaces/{workspaceId}/schedules/{scheduleId}/trigger': {
+          post: { summary: 'Trigger scheduled job immediately', responses: { '200': { description: 'Triggered' } } },
+        },
+        '/workspaces/{workspaceId}/secrets': {
+          get: { summary: 'List secret metadata (no plaintext values)', responses: { '200': { description: 'Secrets' } } },
+          post: { summary: 'Create encrypted secret', responses: { '201': { description: 'Created' } } },
+        },
+        '/workspaces/{workspaceId}/secrets/{secretId}/retrieve': {
+          post: { summary: 'Retrieve encrypted secret value (requires secrets:retrieve)', responses: { '200': { description: 'Secret value' } } },
+        },
+        '/workspaces/{workspaceId}/secrets/{secretId}/rotate': {
+          post: { summary: 'Rotate secret to a new version', responses: { '200': { description: 'Rotated' } } },
+        },
+        '/workspaces/{workspaceId}/observability/metrics': {
+          get: { summary: 'Read workspace resource metrics', responses: { '200': { description: 'Metrics' } } },
+        },
+        '/workspaces/{workspaceId}/observability/logs': {
+          get: { summary: 'Read workspace operational logs', responses: { '200': { description: 'Logs' } } },
+        },
+        '/workspaces/{workspaceId}/subdomains': {
+          get: { summary: 'List workspace subdomains and DNS suffix status', responses: { '200': { description: 'Subdomain directory' } } },
+          post: { summary: 'Reserve a workspace subdomain', responses: { '201': { description: 'Reserved subdomain' } } },
+        },
+        '/workspaces/{workspaceId}/subdomains/{id}': {
+          put: { summary: 'Configure destination CNAME target for subdomain', responses: { '200': { description: 'Updated subdomain' } } },
+          delete: { summary: 'Release a reserved subdomain', responses: { '200': { description: 'Deleted' } } },
+        },
+        '/workspaces/{workspaceId}/subdomains/{id}/verification': {
+          put: { summary: 'Configure verification TXT record for subdomain', responses: { '200': { description: 'Updated verification TXT' } } },
         },
       },
     };

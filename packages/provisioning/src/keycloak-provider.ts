@@ -270,6 +270,8 @@ export class KeycloakProviderAdapter implements ResourceProviderAdapter {
           realm: realmName,
           displayName: input.name,
           enabled: true,
+          loginTheme: 'devcloud-login',
+          emailTheme: 'devcloud-login',
           registrationAllowed: false,
           passwordPolicy: 'length(12)',
           accessTokenLifespan: 300,
@@ -299,8 +301,8 @@ export class KeycloakProviderAdapter implements ResourceProviderAdapter {
     // Ensure initial PUBLIC_PKCE client ("app-web") exists
     const initialClientId = 'app-web';
     const defaultRedirects = [
-      'http://127.0.0.1:3000/oidc-demo/callback',
-      'http://localhost:3000/oidc-demo/callback',
+      'http://127.0.0.1:3000/auth/callback',
+      'http://localhost:3000/auth/callback',
     ];
     const defaultOrigins = ['http://127.0.0.1:3000', 'http://localhost:3000'];
 

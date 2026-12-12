@@ -3,10 +3,10 @@
 <#assign dcAppName = (attrs['dc_app_name']!'')?has_content?then(attrs['dc_app_name'], realm.displayName!'Developer Cloud') />
 <#assign dcLogoUrl = attrs['dc_logo_url']!'' />
 <#assign dcFaviconUrl = attrs['dc_favicon_url']!'' />
-<#assign dcPrimary = attrs['dc_primary_color']!'#2563EB' />
-<#assign dcBg = attrs['dc_bg_color']!'#020617' />
-<#assign dcCard = attrs['dc_card_bg_color']!'#0F172A' />
-<#assign dcText = attrs['dc_text_color']!'#F8FAFC' />
+<#assign dcPrimary = attrs['dc_primary_color']!'#059669' />
+<#assign dcBg = attrs['dc_bg_color']!'#0B1513' />
+<#assign dcCard = attrs['dc_card_bg_color']!'#10211E' />
+<#assign dcText = attrs['dc_text_color']!'#EAF3F0' />
 <#assign dcRadius = attrs['dc_button_radius']!'8px' />
 <#assign dcMode = attrs['dc_appearance_mode']!'dark' />
 <#assign dcLayout = attrs['dc_layout']!'centered' />

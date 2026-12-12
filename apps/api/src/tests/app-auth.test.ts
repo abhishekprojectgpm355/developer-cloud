@@ -156,8 +156,8 @@ test('AUTH-04: Redirect URI & Web Origin validation blocks wildcards and enforce
   assert.throws(() => validateRedirectUris(['http://localhost:3000/*']), ProvisioningError);
   assert.throws(() => validateRedirectUris(['http://localhost:3000/cb#frag']), ProvisioningError);
   assert.throws(() => validateWebOrigins(['*']), ProvisioningError);
-  assert.deepEqual(validateRedirectUris(['http://127.0.0.1:3000/oidc-demo/callback']), [
-    'http://127.0.0.1:3000/oidc-demo/callback',
+  assert.deepEqual(validateRedirectUris(['http://127.0.0.1:3000/auth/callback']), [
+    'http://127.0.0.1:3000/auth/callback',
   ]);
   assert.equal(deriveKeycloakRealmName('Res123'), 'dc-realm-res123');
 });

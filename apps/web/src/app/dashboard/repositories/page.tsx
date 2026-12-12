@@ -181,7 +181,7 @@ export default function RepositoriesPage() {
                   <Label htmlFor="repo-name">Repository Name</Label>
                   <Input
                     id="repo-name"
-                    placeholder="portfolio-cicd-demo"
+                    placeholder="portfolio-service"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required

@@ -302,6 +302,29 @@ export class DeveloperCloudClient {
         message: `Timed out waiting for operation ${operationId}`,
       });
     },
+    listOperations: (
+      params?: { status?: string; type?: string; projectId?: string; environmentId?: string; limit?: number; cursor?: string },
+      wsId?: string,
+    ) => {
+      const qs = new URLSearchParams();
+      if (params?.status) qs.set('status', params.status);
+      if (params?.type) qs.set('type', params.type);
+      if (params?.projectId) qs.set('projectId', params.projectId);
+      if (params?.environmentId) qs.set('environmentId', params.environmentId);
+      if (params?.limit) qs.set('limit', String(params.limit));
+      if (params?.cursor) qs.set('cursor', params.cursor);
+      const suffix = qs.toString() ? `?${qs.toString()}` : '';
+      return this.request<{ operations: Array<Record<string, unknown>>; nextCursor: string | null; counts?: Record<string, number> }>(
+        'GET',
+        `/workspaces/${encodeURIComponent(this.resolveWorkspaceId(wsId))}/operations${suffix}`,
+      );
+    },
+    retryOperation: (operationId: string, wsId?: string, idempotencyKey?: string) =>
+      this.request<Record<string, unknown>>(
+        'POST',
+        `/workspaces/${encodeURIComponent(this.resolveWorkspaceId(wsId))}/operations/${encodeURIComponent(operationId)}/retry`,
+        { idempotencyKey: idempotencyKey ?? randomUUID() },
+      ),
   };
 
   readonly storage = {
