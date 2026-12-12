@@ -47,15 +47,9 @@ try {
     if ($settings[$key] -notmatch '^[A-Za-z0-9_+./=@-]{32,}$') { throw "Invalid local password format for $key." }
   }
 
-  $directories = @('.data/static-hosting/published','.data/static-hosting/caddy-config/sites',
-    '.data/static-hosting/dns','.data/container-hosting/traefik-dynamic')
-  New-Item -ItemType Directory -Path $directories -Force | Out-Null
-  if (!(Test-Path '.data/static-hosting/dns/db.devcloud.test')) {
-    Copy-Item 'infrastructure/static-hosting/db.devcloud.test' '.data/static-hosting/dns/db.devcloud.test'
-  }
-  if (!(Test-Path '.data/static-hosting/caddy-config/reload.seq')) {
-    Set-Content '.data/static-hosting/caddy-config/reload.seq' '0' -Encoding ascii
-  }
+  . "$PSScriptRoot/local-data.ps1"
+  $dataRoot = Initialize-LocalData $root
+  Initialize-HostingFiles $root $dataRoot
 
   pnpm install --frozen-lockfile
   Assert-Succeeded 'Dependency install'
@@ -102,7 +96,7 @@ WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cust_provisioner') \ge
       Start-Sleep -Seconds 2
     }
   } while ([DateTime]::UtcNow -lt $deadline)
-  throw 'Local API or web readiness timed out. Check logs/local-*.err.log.'
+  throw 'Local API or web readiness timed out. Check local error logs in the external data directory.'
 } finally {
   Pop-Location
 }

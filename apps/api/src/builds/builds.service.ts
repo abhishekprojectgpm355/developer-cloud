@@ -168,7 +168,7 @@ export class BuildsService {
       throw new BadRequestException('repoName must be at least 2 alphanumeric/hyphen characters.');
     }
 
-    const fsStats = await statfs(process.cwd());
+    const fsStats = await statfs(process.env.DEVCLOUD_DATA_ROOT || process.cwd());
     const freeBytes = Number(fsStats.bavail) * Number(fsStats.bsize);
     if (freeBytes < MIN_FREE_DISK_BYTES) {
       throw new ConflictException(
@@ -273,7 +273,7 @@ export class BuildsService {
   ): Promise<void> {
     const prisma = await this.databaseService.getVerifiedClient();
     const startedAt = Date.now();
-    const buildDir = path.resolve(process.cwd(), '.tmp-builds', buildId);
+    const buildDir = path.resolve(process.env.DEVCLOUD_DATA_ROOT || process.cwd(), '.tmp-builds', buildId);
     const extractDir = path.join(buildDir, 'context');
     let logs = `[build] Preparing trusted fixture context (${buildId})\n`;
 

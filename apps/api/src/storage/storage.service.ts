@@ -1040,7 +1040,7 @@ export class StorageService {
   }
 
   private getMultipartDir(uploadId: string): string {
-    const base = path.resolve(process.cwd(), '.tmp-multipart');
+    const base = path.resolve(process.env.DEVCLOUD_DATA_ROOT || process.cwd(), '.tmp-multipart');
     if (!/^[a-zA-Z0-9_-]{1,128}$/.test(uploadId)) throw new BadRequestException('Invalid multipart upload ID.');
     return path.join(base, uploadId);
   }

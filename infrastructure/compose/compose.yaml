@@ -379,9 +379,9 @@ services:
       - "127.0.0.1:8088:8088"
       - "127.0.0.1:8443:8443"
     volumes:
-      - ../../.data/static-hosting/published:/srv/sites:ro
-      - ../../.data/static-hosting/caddy-config/sites:/etc/caddy/sites:ro
-      - ../../.data/static-hosting/caddy-config/reload.seq:/etc/caddy/reload.seq:ro
+      - ${DEVCLOUD_DATA_ROOT:-../../../developer-cloud-data}/static-hosting/published:/srv/sites:ro
+      - ${DEVCLOUD_DATA_ROOT:-../../../developer-cloud-data}/static-hosting/caddy-config/sites:/etc/caddy/sites:ro
+      - ${DEVCLOUD_DATA_ROOT:-../../../developer-cloud-data}/static-hosting/caddy-config/reload.seq:/etc/caddy/reload.seq:ro
       - ../static-hosting/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
@@ -413,7 +413,7 @@ services:
       - "127.0.0.1:${STATIC_HOSTING_DNS_PORT:-15353}:53/tcp"
     volumes:
       - ../static-hosting/Corefile:/etc/coredns/Corefile:ro
-      - ../../.data/static-hosting/dns/db.devcloud.test:/etc/coredns/db.devcloud.test:ro
+      - ${DEVCLOUD_DATA_ROOT:-../../../developer-cloud-data}/static-hosting/dns/db.devcloud.test:/etc/coredns/db.devcloud.test:ro
     networks:
       - static_hosting_internal
     mem_limit: 64m
@@ -481,7 +481,7 @@ services:
       - "127.0.0.1:${CONTAINER_HOSTING_HTTP_PORT:-8090}:8090"
       - "127.0.0.1:${CONTAINER_HOSTING_HTTPS_PORT:-8444}:8444"
     volumes:
-      - ../../.data/container-hosting/traefik-dynamic:/etc/traefik/dynamic:ro
+      - ${DEVCLOUD_DATA_ROOT:-../../../developer-cloud-data}/container-hosting/traefik-dynamic:/etc/traefik/dynamic:ro
     networks:
       - apps_ingress
       - apps_runtime_internal

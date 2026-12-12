@@ -120,7 +120,7 @@ export function createBuildAgentServer() {
       }
 
       activeBuildId = buildId;
-      const buildDir = path.resolve(process.cwd(), '.tmp-build-agent', buildId);
+      const buildDir = path.resolve(process.env.DEVCLOUD_DATA_ROOT || process.cwd(), '.tmp-build-agent', buildId);
       const extractDir = path.join(buildDir, 'context');
       try {
         const chunks: Buffer[] = [];

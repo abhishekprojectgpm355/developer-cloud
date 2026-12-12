@@ -8,13 +8,15 @@ param(
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $EnvFile = Join-Path $Root '.env'
-$LogDir = Join-Path $Root 'logs'
+. "$PSScriptRoot/local-data.ps1"
 
 if (-not (Test-Path $EnvFile)) {
   throw "Missing .env at $EnvFile. Copy .env.example to .env and configure local secrets first."
 }
 
-New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
+$DataRoot = Initialize-LocalData $Root
+Initialize-HostingFiles $Root $DataRoot
+$LogDir = Join-Path $DataRoot 'logs'
 
 if (-not $SkipInfra) {
   Write-Host '[1/3] Starting local Docker infrastructure (preserving persistent volumes)...'
@@ -40,7 +42,7 @@ function Set-SanitizedEnv {
     if ($_ -match '^([A-Za-z0-9_]+)=(.*)$') {
       $k = $matches[1]
       $v = $matches[2]
-      if ($k -notin $ExcludedKeys) {
+      if ($k -notin $ExcludedKeys -and $k -ne 'DEVCLOUD_DATA_ROOT') {
         [System.Environment]::SetEnvironmentVariable($k, $v, 'Process')
       }
     }
@@ -64,13 +66,15 @@ function Test-PortOpen([int]$Port) {
 Set-SanitizedEnv
 
 $localDefaults = @{
-  STATIC_HOSTING_ROOT = Join-Path $Root '.data/static-hosting'
-  CONTAINER_HOSTING_ROOT = Join-Path $Root '.data/container-hosting'
-  BACKUP_STORAGE_DIR = Join-Path $Root '.data/db-backups'
+  STATIC_HOSTING_ROOT = Join-Path $DataRoot 'static-hosting'
+  CONTAINER_HOSTING_ROOT = Join-Path $DataRoot 'container-hosting'
+  BACKUP_STORAGE_DIR = Join-Path $DataRoot 'db-backups'
+  PLATFORM_BACKUP_DIR = Join-Path $DataRoot 'platform-backups'
+  MANAGED_GIT_ROOT = Join-Path $DataRoot 'git-repos'
   CONTAINER_RUNTIME_NETWORK = "${ProjectName}_apps_runtime_internal"
 }
 foreach ($key in $localDefaults.Keys) {
-  if (![Environment]::GetEnvironmentVariable($key, 'Process')) {
+  if ($key -ne 'CONTAINER_RUNTIME_NETWORK' -or ![Environment]::GetEnvironmentVariable($key, 'Process')) {
     [Environment]::SetEnvironmentVariable($key, $localDefaults[$key], 'Process')
   }
 }
@@ -100,7 +104,7 @@ foreach ($d in $Daemons) {
     -RedirectStandardOutput $outLog `
     -RedirectStandardError $errLog `
     -PassThru
-  Write-Host "  - Started $($d.Name) (PID $($proc.Id)) -> logs/local-$($d.Name).out.log"
+  Write-Host "  - Started $($d.Name) (PID $($proc.Id)) -> $outLog"
 }
 
 Write-Host '[3/3] Startup triggered. Run .\scripts\local-status.ps1 to verify readiness.'

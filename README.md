@@ -151,6 +151,12 @@ release prerequisites.
 ```
 This starts Docker infrastructure (`infrastructure/compose/compose.yaml`) without removing volumes, strips privileged DB bootstrap credentials from daemon environments, sets `BUILD_AGENT_URL=http://127.0.0.1:4020`, and starts `runtime-agent`, `build-agent`, `worker`, `api`, and `web`.
 
+### Local service files
+
+Windows local startup places hosting files, managed Git repositories, backups, upload and build staging files, and daemon logs in the sibling `developer-cloud-data` directory. Set `DEVCLOUD_DATA_ROOT` to an absolute path outside the checkout to choose another directory. PostgreSQL, Valkey, SeaweedFS, Keycloak, and registry data persist in their existing Docker volumes.
+
+For an older checkout, stop the daemons and infrastructure first. Move the contents of the old `.data` directory into the external data directory and move `logs` into its `logs` subdirectory before restarting. Preserve the Docker volumes.
+
 ### Status Check
 ```powershell
 .\scripts\local-status.ps1
