@@ -27,6 +27,7 @@ import { PipelinesModule } from './pipelines/pipelines.module';
 import { ObservabilityModule } from './observability/observability.module';
 import { ReliabilityModule } from './reliability/reliability.module';
 import { SupportModule } from './support/support.module';
+import { SubdomainsModule } from './subdomains/subdomains.module';
 
 @Module({
   imports: [
@@ -57,6 +58,7 @@ import { SupportModule } from './support/support.module';
     ObservabilityModule,
     ReliabilityModule,
     SupportModule,
+    SubdomainsModule,
   ],
   controllers: [HealthController],
 })

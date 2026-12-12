@@ -8,6 +8,21 @@ datasource db {
   provider = "postgresql"
 }
 
+model ManagedSubdomain {
+  id          String    @id @default(cuid())
+  workspaceId String
+  hostname    String    @unique
+  target      String?
+  verificationLabel String?
+  verificationValue String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@index([workspaceId])
+  @@map("managed_subdomain")
+}
+
 model User {
   id            String    @id
   name          String
@@ -155,6 +170,7 @@ model Workspace {
   outboxEvents OutboxEvent[]
   idempotencyRecords IdempotencyRecord[]
   storageBuckets StorageBucket[]
+  managedSubdomains ManagedSubdomain[]
   storageObjects StorageObject[]
   storageUploadReservations StorageUploadReservation[]
   databaseInstances DatabaseInstance[]
