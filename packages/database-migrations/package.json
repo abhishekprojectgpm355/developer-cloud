@@ -5,8 +5,8 @@
   "scripts": {
     "generate": "prisma generate --config prisma.config.ts",
     "validate": "prisma validate --config prisma.config.ts",
-    "build": "prisma generate --config prisma.config.ts",
-    "typecheck": "prisma generate --config prisma.config.ts"
+    "build": "prisma validate --config prisma.config.ts",
+    "typecheck": "prisma validate --config prisma.config.ts"
   },
   "dependencies": {
     "prisma": "7.10.1"

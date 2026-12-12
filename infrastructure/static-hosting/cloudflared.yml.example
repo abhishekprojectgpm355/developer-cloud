@@ -1,0 +1,11 @@
+# Named tunnel running on the same host as the local static hosting gateway.
+# Replace the UUID and credential-file path before running.
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: "C:/Users/YOUR_USER/.cloudflared/REPLACE_WITH_TUNNEL_UUID.json"
+
+ingress:
+  - hostname: modu.moducraft.app
+    service: http://127.0.0.1:8088
+    originRequest:
+      httpHostHeader: modu-frontend.localhost:8088
+  - service: http_status:404
