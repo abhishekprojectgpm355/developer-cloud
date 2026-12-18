@@ -1,8 +1,14 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 const SESSION_COOKIE_NAMES = ['better-auth.session_token', '__Secure-better-auth.session_token'];
-const PUBLIC_ENTRY_POINTS = new Set(['/login', '/signup']);
+const PUBLIC_EXACT_ROUTES = new Set(['/', '/login', '/signup']);
+const PUBLIC_PREFIX_ROUTES = ['/services', '/pricing', '/docs', '/status'];
 const PRIVATE_CACHE_HEADERS = { 'Cache-Control': 'private, no-store' };
+
+function isPublicRoute(pathname: string): boolean {
+  if (PUBLIC_EXACT_ROUTES.has(pathname)) return true;
+  return PUBLIC_PREFIX_ROUTES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
 
 function redirectToLogin(request: NextRequest) {
   const loginUrl = new URL('/login', request.url);
@@ -12,7 +18,7 @@ function redirectToLogin(request: NextRequest) {
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname.replace(/\/$/, '') || '/';
-  if (PUBLIC_ENTRY_POINTS.has(pathname)) return NextResponse.next();
+  if (isPublicRoute(pathname)) return NextResponse.next();
 
   const sessionCookies = SESSION_COOKIE_NAMES.flatMap((name) => {
     const value = request.cookies.get(name)?.value;
