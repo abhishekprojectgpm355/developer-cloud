@@ -2,9 +2,6 @@
 
 **Local-first, multi-tenant cloud platform** built with **Next.js 15**, **NestJS 11**, **Prisma 7**, **PostgreSQL 17**, **Valkey 8**, **BullMQ**, and **Better Auth**.
 
-> **Release Status:** **Developer Cloud v2.1 Core Platform Complete (Local Preview)** — Qualified Local Core Acceptance.  
-> Public production deployment remains **NO-GO** until the [Commercial Launch Backlog](docs/COMMERCIAL_LAUNCH_BACKLOG.md) and [Linux Production Qualification Checklist](deploy/SPRINT_10F_B_CHECKLIST.md) are completed.
-
 [Quickstart](docs/QUICKSTART.md) · [Full-Stack Deployment](docs/FULLSTACK_DEPLOYMENT_GUIDE.md) · [Local Runbook](docs/LOCAL_RUNBOOK.md) · [Release Notes](docs/CORE_RELEASE_NOTES.md) · [Completion Inventory](CORE_PLATFORM_COMPLETION.md)
 
 ---
